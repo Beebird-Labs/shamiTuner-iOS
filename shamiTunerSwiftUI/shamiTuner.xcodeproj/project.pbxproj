@@ -16,9 +16,6 @@
 		83E32F952B9D082A00D29412 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32F942B9D082A00D29412 /* ContentView.swift */; };
 		83E32F972B9D082A00D29412 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 83E32F962B9D082A00D29412 /* Assets.xcassets */; };
 		83E32F9A2B9D082A00D29412 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 83E32F992B9D082A00D29412 /* Preview Assets.xcassets */; };
-		83E32FA42B9D082A00D29412 /* shamiTunerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FA32B9D082A00D29412 /* shamiTunerTests.swift */; };
-		83E32FAE2B9D082A00D29412 /* shamiTunerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FAD2B9D082A00D29412 /* shamiTunerUITests.swift */; };
-		83E32FB02B9D082A00D29412 /* shamiTunerUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FAF2B9D082A00D29412 /* shamiTunerUITestsLaunchTests.swift */; };
 		83E32FC32B9D087700D29412 /* finger_position_data.json in Resources */ = {isa = PBXBuildFile; fileRef = 83E32FBC2B9D087700D29412 /* finger_position_data.json */; };
 		83E32FC42B9D087700D29412 /* FingerPosition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FBE2B9D087700D29412 /* FingerPosition.swift */; };
 		83E32FC52B9D087700D29412 /* Notes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FBF2B9D087700D29412 /* Notes.swift */; };
@@ -62,10 +59,7 @@
 		83E32F962B9D082A00D29412 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		83E32F992B9D082A00D29412 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		83E32F9F2B9D082A00D29412 /* shamiTunerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = shamiTunerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		83E32FA32B9D082A00D29412 /* shamiTunerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = shamiTunerTests.swift; sourceTree = "<group>"; };
 		83E32FA92B9D082A00D29412 /* shamiTunerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = shamiTunerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		83E32FAD2B9D082A00D29412 /* shamiTunerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = shamiTunerUITests.swift; sourceTree = "<group>"; };
-		83E32FAF2B9D082A00D29412 /* shamiTunerUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = shamiTunerUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		83E32FBC2B9D087700D29412 /* finger_position_data.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = finger_position_data.json; sourceTree = "<group>"; };
 		83E32FBE2B9D087700D29412 /* FingerPosition.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FingerPosition.swift; sourceTree = "<group>"; };
 		83E32FBF2B9D087700D29412 /* Notes.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Notes.swift; sourceTree = "<group>"; };
@@ -109,8 +103,6 @@
 			isa = PBXGroup;
 			children = (
 				83E32F912B9D082A00D29412 /* shamiTuner */,
-				83E32FA22B9D082A00D29412 /* shamiTunerTests */,
-				83E32FAC2B9D082A00D29412 /* shamiTunerUITests */,
 				83E32F902B9D082A00D29412 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -149,23 +141,6 @@
 				83E32F992B9D082A00D29412 /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
-			sourceTree = "<group>";
-		};
-		83E32FA22B9D082A00D29412 /* shamiTunerTests */ = {
-			isa = PBXGroup;
-			children = (
-				83E32FA32B9D082A00D29412 /* shamiTunerTests.swift */,
-			);
-			path = shamiTunerTests;
-			sourceTree = "<group>";
-		};
-		83E32FAC2B9D082A00D29412 /* shamiTunerUITests */ = {
-			isa = PBXGroup;
-			children = (
-				83E32FAD2B9D082A00D29412 /* shamiTunerUITests.swift */,
-				83E32FAF2B9D082A00D29412 /* shamiTunerUITestsLaunchTests.swift */,
-			);
-			path = shamiTunerUITests;
 			sourceTree = "<group>";
 		};
 		83E32FBD2B9D087700D29412 /* Data */ = {
@@ -370,7 +345,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				83E32FA42B9D082A00D29412 /* shamiTunerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -378,8 +352,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				83E32FB02B9D082A00D29412 /* shamiTunerUITestsLaunchTests.swift in Sources */,
-				83E32FAE2B9D082A00D29412 /* shamiTunerUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
