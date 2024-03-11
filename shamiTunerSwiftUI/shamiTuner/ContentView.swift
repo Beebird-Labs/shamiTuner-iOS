@@ -47,24 +47,13 @@ struct ContentView: View, TunerDelegate {
     @State var isOffScale: Int = 0
     @State var segment: Int = 0
     @State private var selectedStringIndex = 0
+    @State private var percentFromPerfect: Double = 0.0
+    var centsOff: Double = 0
 
     @StateObject private var prefsManager = UserPreferencesManager.manager
 
     var stringName: String {
-        let tuningName = TuningName.init(rawValue: prefsManager.selectedTuningIndex)!
-        switch selectedStringIndex {
-        case 0:
-            let note = Tuning.ichiNoItoNote(for: tuningName)
-            return prefsManager.showJapaneseNames ? "\(japanseStringNames[0]) (\(note.description))" : "\(stringNames[0]) (\(note.description))"
-        case 1:
-            let note = Tuning.niNoItoNote(for: tuningName)
-            return prefsManager.showJapaneseNames ? "\(japanseStringNames[1]) (\(note.description))" : "\(stringNames[1]) (\(note.description))"
-        case 2:
-            let note = Tuning.sanNoItoNote(for: tuningName)
-            return prefsManager.showJapaneseNames ? "\(japanseStringNames[2]) (\(note.description))" : "\(stringNames[2]) (\(note.description))"
-        default:
-            return "ERROR"
-        }
+        return prefsManager.showJapaneseNames ? "\(japanseStringNames[selectedStringIndex])" : "\(stringNames[selectedStringIndex])"
     }
 
     var body: some View {
@@ -163,11 +152,85 @@ struct ContentView: View, TunerDelegate {
                 }
                 .frame(maxWidth: .infinity, alignment: .trailing)
                 Spacer()
-                TunerView(isOffScale: $isOffScale, currentlyLitSegment: $segment)
+                VStack {
+                    Text("C").font(.custom("Galvji", size: 60))
+                    ZStack {
+                        HStack {
+                            Spacer()
+                            Rectangle()
+                                .fill(.primary)
+                                .frame(width: 3, height: 80)
+                            Spacer()
+                            Rectangle()
+                                .fill(.primary)
+                                .frame(width: 3, height: 80)
+                            Spacer()
+                            Rectangle()
+                                .fill(.primary)
+                                .frame(width: 3, height: 80)
+                            Spacer()
+                            Rectangle()
+                                .fill(.primary)
+                                .frame(width: 3, height: 80)
+                            Spacer()
+                            Rectangle()
+                                .fill(.primary)
+                                .frame(width: 3, height: 80)
+                            Spacer()
+                            Rectangle()
+                                .fill(.primary)
+                                .frame(width: 3, height: 100)
+                            Spacer()
+                            Rectangle()
+                                .fill(.primary)
+                                .frame(width: 3, height: 80)
+                            Spacer()
+                            Rectangle()
+                                .fill(.primary)
+                                .frame(width: 3, height: 80)
+                            Spacer()
+                            Rectangle()
+                                .fill(.primary)
+                                .frame(width: 3, height: 80)
+                            Spacer()
+                            Rectangle()
+                                .fill(.primary)
+                                .frame(width: 3, height: 80)
+                            Spacer()
+                            Rectangle()
+                                .fill(.primary)
+                                .frame(width: 3, height: 80)
+                            Spacer()
+                        }
+                        GeometryReader { geometry in
+                            let half = (geometry.size.width / 2.0) - 15
+                            let offset = half * percentFromPerfect
+                            let leftOffset = half + offset - 3
+                            let rightOffset = half - offset - 3
+                            let indicatorColor: Color = abs(centsOff) < 10 ? Color.green :
+                            percentFromPerfect < 0.5 ? Color.yellow : Color.red
+                            HStack {
+                                Rectangle()
+                                    .fill(.clear)
+                                    .frame(width: leftOffset, height: 100)
+                                    .cornerRadius(2)
+
+                                Rectangle()
+                                    .fill(indicatorColor)
+                                    .frame(width: 6, height: 100)
+                                    .cornerRadius(3)
+                                Rectangle()
+                                    .fill(.clear)
+                                    .frame(width: rightOffset, height: 100)
+                                    .cornerRadius(2)
+                            }
+                            .frame(width: geometry.size.width)
+                        }
+                    }.frame(maxHeight: 100)
+                }
+//                TunerView(isOffScale: $isOffScale, currentlyLitSegment: $segment)
                 
-            }
-            .containerRelativeFrame(.horizontal) { size, axis in
-                size
+                Spacer()
             }
         }
     }
