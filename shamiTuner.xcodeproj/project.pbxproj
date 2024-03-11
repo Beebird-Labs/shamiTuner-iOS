@@ -7,6 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		8362AFCA2B9D654B00DA5F07 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8362AFC92B9D654B00DA5F07 /* AboutView.swift */; };
+		8362AFCE2B9D68B200DA5F07 /* AcknowledgementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8362AFCD2B9D68B200DA5F07 /* AcknowledgementsView.swift */; };
+		8362AFD02B9D6CCD00DA5F07 /* AppTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8362AFCF2B9D6CCD00DA5F07 /* AppTabView.swift */; };
+		8370E6762B9D2C3000E05F18 /* Color+Extras.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8370E6752B9D2C3000E05F18 /* Color+Extras.swift */; };
+		8370E6782B9D487500E05F18 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8370E6772B9D487500E05F18 /* SettingsView.swift */; };
 		83E32F932B9D082A00D29412 /* shamiTunerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32F922B9D082A00D29412 /* shamiTunerApp.swift */; };
 		83E32F952B9D082A00D29412 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32F942B9D082A00D29412 /* ContentView.swift */; };
 		83E32F972B9D082A00D29412 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 83E32F962B9D082A00D29412 /* Assets.xcassets */; };
@@ -14,6 +19,18 @@
 		83E32FA42B9D082A00D29412 /* shamiTunerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FA32B9D082A00D29412 /* shamiTunerTests.swift */; };
 		83E32FAE2B9D082A00D29412 /* shamiTunerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FAD2B9D082A00D29412 /* shamiTunerUITests.swift */; };
 		83E32FB02B9D082A00D29412 /* shamiTunerUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FAF2B9D082A00D29412 /* shamiTunerUITestsLaunchTests.swift */; };
+		83E32FC32B9D087700D29412 /* finger_position_data.json in Resources */ = {isa = PBXBuildFile; fileRef = 83E32FBC2B9D087700D29412 /* finger_position_data.json */; };
+		83E32FC42B9D087700D29412 /* FingerPosition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FBE2B9D087700D29412 /* FingerPosition.swift */; };
+		83E32FC52B9D087700D29412 /* Notes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FBF2B9D087700D29412 /* Notes.swift */; };
+		83E32FC62B9D087700D29412 /* ShamiTunerProductIdentifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FC02B9D087700D29412 /* ShamiTunerProductIdentifiers.swift */; };
+		83E32FC72B9D087700D29412 /* Tuning.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FC12B9D087700D29412 /* Tuning.swift */; };
+		83E32FCE2B9D089400D29412 /* Tuner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FCC2B9D089400D29412 /* Tuner.swift */; };
+		83E32FD22B9D092500D29412 /* Tonic in Frameworks */ = {isa = PBXBuildFile; productRef = 83E32FD12B9D092500D29412 /* Tonic */; };
+		83E32FD42B9D097E00D29412 /* AudioKit in Frameworks */ = {isa = PBXBuildFile; productRef = 83E32FD32B9D097E00D29412 /* AudioKit */; };
+		83E32FD72B9D099D00D29412 /* SoundpipeAudioKit in Frameworks */ = {isa = PBXBuildFile; productRef = 83E32FD62B9D099D00D29412 /* SoundpipeAudioKit */; };
+		83E32FD82B9D09E300D29412 /* UserPreferencesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FCA2B9D087F00D29412 /* UserPreferencesManager.swift */; };
+		83E32FD92B9D09E800D29412 /* Bundle+Extras.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FC82B9D087F00D29412 /* Bundle+Extras.swift */; };
+		83E32FDA2B9D09E800D29412 /* UIColor+Extras.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FC92B9D087F00D29412 /* UIColor+Extras.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -34,6 +51,11 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		8362AFC92B9D654B00DA5F07 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		8362AFCD2B9D68B200DA5F07 /* AcknowledgementsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AcknowledgementsView.swift; sourceTree = "<group>"; };
+		8362AFCF2B9D6CCD00DA5F07 /* AppTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTabView.swift; sourceTree = "<group>"; };
+		8370E6752B9D2C3000E05F18 /* Color+Extras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Extras.swift"; sourceTree = "<group>"; };
+		8370E6772B9D487500E05F18 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		83E32F8F2B9D082A00D29412 /* shamiTuner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = shamiTuner.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		83E32F922B9D082A00D29412 /* shamiTunerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = shamiTunerApp.swift; sourceTree = "<group>"; };
 		83E32F942B9D082A00D29412 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -44,6 +66,15 @@
 		83E32FA92B9D082A00D29412 /* shamiTunerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = shamiTunerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		83E32FAD2B9D082A00D29412 /* shamiTunerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = shamiTunerUITests.swift; sourceTree = "<group>"; };
 		83E32FAF2B9D082A00D29412 /* shamiTunerUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = shamiTunerUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		83E32FBC2B9D087700D29412 /* finger_position_data.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = finger_position_data.json; sourceTree = "<group>"; };
+		83E32FBE2B9D087700D29412 /* FingerPosition.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FingerPosition.swift; sourceTree = "<group>"; };
+		83E32FBF2B9D087700D29412 /* Notes.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Notes.swift; sourceTree = "<group>"; };
+		83E32FC02B9D087700D29412 /* ShamiTunerProductIdentifiers.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ShamiTunerProductIdentifiers.swift; sourceTree = "<group>"; };
+		83E32FC12B9D087700D29412 /* Tuning.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Tuning.swift; sourceTree = "<group>"; };
+		83E32FC82B9D087F00D29412 /* Bundle+Extras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bundle+Extras.swift"; sourceTree = "<group>"; };
+		83E32FC92B9D087F00D29412 /* UIColor+Extras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extras.swift"; sourceTree = "<group>"; };
+		83E32FCA2B9D087F00D29412 /* UserPreferencesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserPreferencesManager.swift; sourceTree = "<group>"; };
+		83E32FCC2B9D089400D29412 /* Tuner.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Tuner.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -51,6 +82,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				83E32FD42B9D097E00D29412 /* AudioKit in Frameworks */,
+				83E32FD22B9D092500D29412 /* Tonic in Frameworks */,
+				83E32FD72B9D099D00D29412 /* SoundpipeAudioKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -94,10 +128,17 @@
 		83E32F912B9D082A00D29412 /* shamiTuner */ = {
 			isa = PBXGroup;
 			children = (
+				83E32FCD2B9D089400D29412 /* Logic */,
+				83E32FCB2B9D087F00D29412 /* Utilities */,
+				83E32FC22B9D087700D29412 /* Model */,
 				83E32F922B9D082A00D29412 /* shamiTunerApp.swift */,
 				83E32F942B9D082A00D29412 /* ContentView.swift */,
 				83E32F962B9D082A00D29412 /* Assets.xcassets */,
 				83E32F982B9D082A00D29412 /* Preview Content */,
+				8370E6772B9D487500E05F18 /* SettingsView.swift */,
+				8362AFC92B9D654B00DA5F07 /* AboutView.swift */,
+				8362AFCD2B9D68B200DA5F07 /* AcknowledgementsView.swift */,
+				8362AFCF2B9D6CCD00DA5F07 /* AppTabView.swift */,
 			);
 			path = shamiTuner;
 			sourceTree = "<group>";
@@ -127,6 +168,45 @@
 			path = shamiTunerUITests;
 			sourceTree = "<group>";
 		};
+		83E32FBD2B9D087700D29412 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				83E32FBC2B9D087700D29412 /* finger_position_data.json */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		83E32FC22B9D087700D29412 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				83E32FBD2B9D087700D29412 /* Data */,
+				83E32FBE2B9D087700D29412 /* FingerPosition.swift */,
+				83E32FBF2B9D087700D29412 /* Notes.swift */,
+				83E32FC02B9D087700D29412 /* ShamiTunerProductIdentifiers.swift */,
+				83E32FC12B9D087700D29412 /* Tuning.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		83E32FCB2B9D087F00D29412 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				83E32FC82B9D087F00D29412 /* Bundle+Extras.swift */,
+				83E32FC92B9D087F00D29412 /* UIColor+Extras.swift */,
+				83E32FCA2B9D087F00D29412 /* UserPreferencesManager.swift */,
+				8370E6752B9D2C3000E05F18 /* Color+Extras.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		83E32FCD2B9D089400D29412 /* Logic */ = {
+			isa = PBXGroup;
+			children = (
+				83E32FCC2B9D089400D29412 /* Tuner.swift */,
+			);
+			path = Logic;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -143,6 +223,11 @@
 			dependencies = (
 			);
 			name = shamiTuner;
+			packageProductDependencies = (
+				83E32FD12B9D092500D29412 /* Tonic */,
+				83E32FD32B9D097E00D29412 /* AudioKit */,
+				83E32FD62B9D099D00D29412 /* SoundpipeAudioKit */,
+			);
 			productName = shamiTuner;
 			productReference = 83E32F8F2B9D082A00D29412 /* shamiTuner.app */;
 			productType = "com.apple.product-type.application";
@@ -215,6 +300,11 @@
 				Base,
 			);
 			mainGroup = 83E32F862B9D082A00D29412;
+			packageReferences = (
+				83E32FCF2B9D091600D29412 /* XCRemoteSwiftPackageReference "AudioKit" */,
+				83E32FD02B9D092500D29412 /* XCRemoteSwiftPackageReference "Tonic" */,
+				83E32FD52B9D099D00D29412 /* XCRemoteSwiftPackageReference "SoundpipeAudioKit" */,
+			);
 			productRefGroup = 83E32F902B9D082A00D29412 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -233,6 +323,7 @@
 			files = (
 				83E32F9A2B9D082A00D29412 /* Preview Assets.xcassets in Resources */,
 				83E32F972B9D082A00D29412 /* Assets.xcassets in Resources */,
+				83E32FC32B9D087700D29412 /* finger_position_data.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -257,8 +348,21 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				83E32FC72B9D087700D29412 /* Tuning.swift in Sources */,
+				83E32FC42B9D087700D29412 /* FingerPosition.swift in Sources */,
 				83E32F952B9D082A00D29412 /* ContentView.swift in Sources */,
+				8362AFCE2B9D68B200DA5F07 /* AcknowledgementsView.swift in Sources */,
+				8370E6762B9D2C3000E05F18 /* Color+Extras.swift in Sources */,
+				8362AFCA2B9D654B00DA5F07 /* AboutView.swift in Sources */,
+				8370E6782B9D487500E05F18 /* SettingsView.swift in Sources */,
+				83E32FD92B9D09E800D29412 /* Bundle+Extras.swift in Sources */,
+				83E32FDA2B9D09E800D29412 /* UIColor+Extras.swift in Sources */,
+				83E32FD82B9D09E300D29412 /* UserPreferencesManager.swift in Sources */,
+				8362AFD02B9D6CCD00DA5F07 /* AppTabView.swift in Sources */,
 				83E32F932B9D082A00D29412 /* shamiTunerApp.swift in Sources */,
+				83E32FCE2B9D089400D29412 /* Tuner.swift in Sources */,
+				83E32FC62B9D087700D29412 /* ShamiTunerProductIdentifiers.swift in Sources */,
+				83E32FC52B9D087700D29412 /* Notes.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -430,6 +534,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -459,6 +564,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -588,6 +694,51 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		83E32FCF2B9D091600D29412 /* XCRemoteSwiftPackageReference "AudioKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AudioKit/AudioKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.6.3;
+			};
+		};
+		83E32FD02B9D092500D29412 /* XCRemoteSwiftPackageReference "Tonic" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AudioKit/Tonic.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.3.2;
+			};
+		};
+		83E32FD52B9D099D00D29412 /* XCRemoteSwiftPackageReference "SoundpipeAudioKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AudioKit/SoundpipeAudioKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.6.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		83E32FD12B9D092500D29412 /* Tonic */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 83E32FD02B9D092500D29412 /* XCRemoteSwiftPackageReference "Tonic" */;
+			productName = Tonic;
+		};
+		83E32FD32B9D097E00D29412 /* AudioKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 83E32FCF2B9D091600D29412 /* XCRemoteSwiftPackageReference "AudioKit" */;
+			productName = AudioKit;
+		};
+		83E32FD62B9D099D00D29412 /* SoundpipeAudioKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 83E32FD52B9D099D00D29412 /* XCRemoteSwiftPackageReference "SoundpipeAudioKit" */;
+			productName = SoundpipeAudioKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 83E32F872B9D082A00D29412 /* Project object */;
 }
