@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		835CFF962B9EC1B100A60A13 /* TipsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 835CFF952B9EC1B100A60A13 /* TipsStore.swift */; };
+		835CFF982B9EC20600A60A13 /* shamiTuner.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 835CFF972B9EC20600A60A13 /* shamiTuner.storekit */; };
 		8362AFCA2B9D654B00DA5F07 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8362AFC92B9D654B00DA5F07 /* AboutView.swift */; };
 		8362AFCE2B9D68B200DA5F07 /* AcknowledgementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8362AFCD2B9D68B200DA5F07 /* AcknowledgementsView.swift */; };
 		8362AFD02B9D6CCD00DA5F07 /* AppTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8362AFCF2B9D6CCD00DA5F07 /* AppTabView.swift */; };
@@ -19,7 +21,7 @@
 		83E32FC32B9D087700D29412 /* finger_position_data.json in Resources */ = {isa = PBXBuildFile; fileRef = 83E32FBC2B9D087700D29412 /* finger_position_data.json */; };
 		83E32FC42B9D087700D29412 /* FingerPosition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FBE2B9D087700D29412 /* FingerPosition.swift */; };
 		83E32FC52B9D087700D29412 /* Notes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FBF2B9D087700D29412 /* Notes.swift */; };
-		83E32FC62B9D087700D29412 /* ShamiTunerProductIdentifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FC02B9D087700D29412 /* ShamiTunerProductIdentifiers.swift */; };
+		83E32FC62B9D087700D29412 /* shamiTunerProductIdentifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FC02B9D087700D29412 /* shamiTunerProductIdentifiers.swift */; };
 		83E32FC72B9D087700D29412 /* Tuning.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FC12B9D087700D29412 /* Tuning.swift */; };
 		83E32FCE2B9D089400D29412 /* Tuner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FCC2B9D089400D29412 /* Tuner.swift */; };
 		83E32FD22B9D092500D29412 /* Tonic in Frameworks */ = {isa = PBXBuildFile; productRef = 83E32FD12B9D092500D29412 /* Tonic */; };
@@ -30,24 +32,9 @@
 		83E32FDA2B9D09E800D29412 /* UIColor+Extras.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FC92B9D087F00D29412 /* UIColor+Extras.swift */; };
 /* End PBXBuildFile section */
 
-/* Begin PBXContainerItemProxy section */
-		83E32FA02B9D082A00D29412 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 83E32F872B9D082A00D29412 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 83E32F8E2B9D082A00D29412;
-			remoteInfo = shamiTuner;
-		};
-		83E32FAA2B9D082A00D29412 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 83E32F872B9D082A00D29412 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 83E32F8E2B9D082A00D29412;
-			remoteInfo = shamiTuner;
-		};
-/* End PBXContainerItemProxy section */
-
 /* Begin PBXFileReference section */
+		835CFF952B9EC1B100A60A13 /* TipsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipsStore.swift; sourceTree = "<group>"; };
+		835CFF972B9EC20600A60A13 /* shamiTuner.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = shamiTuner.storekit; sourceTree = "<group>"; };
 		8362AFC92B9D654B00DA5F07 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 		8362AFCD2B9D68B200DA5F07 /* AcknowledgementsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AcknowledgementsView.swift; sourceTree = "<group>"; };
 		8362AFCF2B9D6CCD00DA5F07 /* AppTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTabView.swift; sourceTree = "<group>"; };
@@ -58,12 +45,10 @@
 		83E32F942B9D082A00D29412 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		83E32F962B9D082A00D29412 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		83E32F992B9D082A00D29412 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
-		83E32F9F2B9D082A00D29412 /* shamiTunerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = shamiTunerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		83E32FA92B9D082A00D29412 /* shamiTunerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = shamiTunerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		83E32FBC2B9D087700D29412 /* finger_position_data.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = finger_position_data.json; sourceTree = "<group>"; };
 		83E32FBE2B9D087700D29412 /* FingerPosition.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FingerPosition.swift; sourceTree = "<group>"; };
 		83E32FBF2B9D087700D29412 /* Notes.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Notes.swift; sourceTree = "<group>"; };
-		83E32FC02B9D087700D29412 /* ShamiTunerProductIdentifiers.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ShamiTunerProductIdentifiers.swift; sourceTree = "<group>"; };
+		83E32FC02B9D087700D29412 /* shamiTunerProductIdentifiers.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = shamiTunerProductIdentifiers.swift; sourceTree = "<group>"; };
 		83E32FC12B9D087700D29412 /* Tuning.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Tuning.swift; sourceTree = "<group>"; };
 		83E32FC82B9D087F00D29412 /* Bundle+Extras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bundle+Extras.swift"; sourceTree = "<group>"; };
 		83E32FC92B9D087F00D29412 /* UIColor+Extras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extras.swift"; sourceTree = "<group>"; };
@@ -82,20 +67,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		83E32F9C2B9D082A00D29412 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		83E32FA62B9D082A00D29412 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -111,8 +82,6 @@
 			isa = PBXGroup;
 			children = (
 				83E32F8F2B9D082A00D29412 /* shamiTuner.app */,
-				83E32F9F2B9D082A00D29412 /* shamiTunerTests.xctest */,
-				83E32FA92B9D082A00D29412 /* shamiTunerUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -124,13 +93,15 @@
 				83E32FCB2B9D087F00D29412 /* Utilities */,
 				83E32FC22B9D087700D29412 /* Model */,
 				83E32F922B9D082A00D29412 /* shamiTunerApp.swift */,
-				83E32F942B9D082A00D29412 /* ContentView.swift */,
 				83E32F962B9D082A00D29412 /* Assets.xcassets */,
 				83E32F982B9D082A00D29412 /* Preview Content */,
-				8370E6772B9D487500E05F18 /* SettingsView.swift */,
 				8362AFC92B9D654B00DA5F07 /* AboutView.swift */,
+				83E32F942B9D082A00D29412 /* ContentView.swift */,
 				8362AFCD2B9D68B200DA5F07 /* AcknowledgementsView.swift */,
 				8362AFCF2B9D6CCD00DA5F07 /* AppTabView.swift */,
+				835CFF952B9EC1B100A60A13 /* TipsStore.swift */,
+				8370E6772B9D487500E05F18 /* SettingsView.swift */,
+				835CFF972B9EC20600A60A13 /* shamiTuner.storekit */,
 			);
 			path = shamiTuner;
 			sourceTree = "<group>";
@@ -157,7 +128,7 @@
 				83E32FBD2B9D087700D29412 /* Data */,
 				83E32FBE2B9D087700D29412 /* FingerPosition.swift */,
 				83E32FBF2B9D087700D29412 /* Notes.swift */,
-				83E32FC02B9D087700D29412 /* ShamiTunerProductIdentifiers.swift */,
+				83E32FC02B9D087700D29412 /* shamiTunerProductIdentifiers.swift */,
 				83E32FC12B9D087700D29412 /* Tuning.swift */,
 			);
 			path = Model;
@@ -207,42 +178,6 @@
 			productReference = 83E32F8F2B9D082A00D29412 /* shamiTuner.app */;
 			productType = "com.apple.product-type.application";
 		};
-		83E32F9E2B9D082A00D29412 /* shamiTunerTests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 83E32FB62B9D082A00D29412 /* Build configuration list for PBXNativeTarget "shamiTunerTests" */;
-			buildPhases = (
-				83E32F9B2B9D082A00D29412 /* Sources */,
-				83E32F9C2B9D082A00D29412 /* Frameworks */,
-				83E32F9D2B9D082A00D29412 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				83E32FA12B9D082A00D29412 /* PBXTargetDependency */,
-			);
-			name = shamiTunerTests;
-			productName = shamiTunerTests;
-			productReference = 83E32F9F2B9D082A00D29412 /* shamiTunerTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
-		83E32FA82B9D082A00D29412 /* shamiTunerUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 83E32FB92B9D082A00D29412 /* Build configuration list for PBXNativeTarget "shamiTunerUITests" */;
-			buildPhases = (
-				83E32FA52B9D082A00D29412 /* Sources */,
-				83E32FA62B9D082A00D29412 /* Frameworks */,
-				83E32FA72B9D082A00D29412 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				83E32FAB2B9D082A00D29412 /* PBXTargetDependency */,
-			);
-			name = shamiTunerUITests;
-			productName = shamiTunerUITests;
-			productReference = 83E32FA92B9D082A00D29412 /* shamiTunerUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -255,14 +190,6 @@
 				TargetAttributes = {
 					83E32F8E2B9D082A00D29412 = {
 						CreatedOnToolsVersion = 15.3;
-					};
-					83E32F9E2B9D082A00D29412 = {
-						CreatedOnToolsVersion = 15.3;
-						TestTargetID = 83E32F8E2B9D082A00D29412;
-					};
-					83E32FA82B9D082A00D29412 = {
-						CreatedOnToolsVersion = 15.3;
-						TestTargetID = 83E32F8E2B9D082A00D29412;
 					};
 				};
 			};
@@ -285,8 +212,6 @@
 			projectRoot = "";
 			targets = (
 				83E32F8E2B9D082A00D29412 /* shamiTuner */,
-				83E32F9E2B9D082A00D29412 /* shamiTunerTests */,
-				83E32FA82B9D082A00D29412 /* shamiTunerUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -298,21 +223,8 @@
 			files = (
 				83E32F9A2B9D082A00D29412 /* Preview Assets.xcassets in Resources */,
 				83E32F972B9D082A00D29412 /* Assets.xcassets in Resources */,
+				835CFF982B9EC20600A60A13 /* shamiTuner.storekit in Resources */,
 				83E32FC32B9D087700D29412 /* finger_position_data.json in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		83E32F9D2B9D082A00D29412 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		83E32FA72B9D082A00D29412 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -330,45 +242,19 @@
 				8370E6762B9D2C3000E05F18 /* Color+Extras.swift in Sources */,
 				8362AFCA2B9D654B00DA5F07 /* AboutView.swift in Sources */,
 				8370E6782B9D487500E05F18 /* SettingsView.swift in Sources */,
+				835CFF962B9EC1B100A60A13 /* TipsStore.swift in Sources */,
 				83E32FD92B9D09E800D29412 /* Bundle+Extras.swift in Sources */,
 				83E32FDA2B9D09E800D29412 /* UIColor+Extras.swift in Sources */,
 				83E32FD82B9D09E300D29412 /* UserPreferencesManager.swift in Sources */,
 				8362AFD02B9D6CCD00DA5F07 /* AppTabView.swift in Sources */,
 				83E32F932B9D082A00D29412 /* shamiTunerApp.swift in Sources */,
 				83E32FCE2B9D089400D29412 /* Tuner.swift in Sources */,
-				83E32FC62B9D087700D29412 /* ShamiTunerProductIdentifiers.swift in Sources */,
+				83E32FC62B9D087700D29412 /* shamiTunerProductIdentifiers.swift in Sources */,
 				83E32FC52B9D087700D29412 /* Notes.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		83E32F9B2B9D082A00D29412 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		83E32FA52B9D082A00D29412 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
-
-/* Begin PBXTargetDependency section */
-		83E32FA12B9D082A00D29412 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 83E32F8E2B9D082A00D29412 /* shamiTuner */;
-			targetProxy = 83E32FA02B9D082A00D29412 /* PBXContainerItemProxy */;
-		};
-		83E32FAB2B9D082A00D29412 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 83E32F8E2B9D082A00D29412 /* shamiTuner */;
-			targetProxy = 83E32FAA2B9D082A00D29412 /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		83E32FB12B9D082A00D29412 /* Debug */ = {
@@ -512,7 +398,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.stoffel.shamiTuner;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cstoffel.shamituner;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -542,87 +428,11 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.stoffel.shamiTuner;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cstoffel.shamituner;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
-		83E32FB72B9D082A00D29412 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = LGVLMB428S;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.stoffel.shamiTunerTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/shamiTuner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/shamiTuner";
-			};
-			name = Debug;
-		};
-		83E32FB82B9D082A00D29412 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = LGVLMB428S;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.stoffel.shamiTunerTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/shamiTuner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/shamiTuner";
-			};
-			name = Release;
-		};
-		83E32FBA2B9D082A00D29412 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = LGVLMB428S;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.stoffel.shamiTunerUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = shamiTuner;
-			};
-			name = Debug;
-		};
-		83E32FBB2B9D082A00D29412 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = LGVLMB428S;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.stoffel.shamiTunerUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = shamiTuner;
 			};
 			name = Release;
 		};
@@ -643,24 +453,6 @@
 			buildConfigurations = (
 				83E32FB42B9D082A00D29412 /* Debug */,
 				83E32FB52B9D082A00D29412 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		83E32FB62B9D082A00D29412 /* Build configuration list for PBXNativeTarget "shamiTunerTests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				83E32FB72B9D082A00D29412 /* Debug */,
-				83E32FB82B9D082A00D29412 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		83E32FB92B9D082A00D29412 /* Build configuration list for PBXNativeTarget "shamiTunerUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				83E32FBA2B9D082A00D29412 /* Debug */,
-				83E32FBB2B9D082A00D29412 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

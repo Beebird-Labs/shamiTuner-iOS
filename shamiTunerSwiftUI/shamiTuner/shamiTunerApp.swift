@@ -9,6 +9,7 @@ import SwiftUI
 
 @main
 struct shamiTunerApp: App {
+
     var body: some Scene {
         WindowGroup {
             AppTabView()

@@ -6,11 +6,11 @@
 //
 
 import SwiftUI
+import StoreKit
 
 struct AppTabView: View {
-//    init() {
-//        UITabBar.appearance().isTranslucent = false
-//    }
+    @StateObject private var store = TipsStore()
+
     var body: some View {
         TabView(content:  {
             ContentView()
@@ -21,6 +21,7 @@ struct AppTabView: View {
                 .tabItem {
                     Label("Settings", systemImage: "gearshape")
                 }
+                .environmentObject(store)
         }
         )
     }
@@ -30,3 +31,4 @@ struct AppTabView: View {
 #Preview {
     AppTabView()
 }
+

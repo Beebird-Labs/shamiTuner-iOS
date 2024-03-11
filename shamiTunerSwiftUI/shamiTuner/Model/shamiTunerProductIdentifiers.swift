@@ -8,7 +8,7 @@
 
 import Foundation
 
-let ShamiTunerProductIdentifiers = [
+let shamiTunerProductIdentifiers = [
     "com.cstoffel.shamituner.likeit",
     "com.cstoffel.shamituner.loveit",
     "com.cstoffel.shamituner.cantlive"

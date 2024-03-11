@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import StoreKit
 
 struct CustomToggleStyle: ToggleStyle {
     
@@ -45,9 +46,9 @@ struct ContentView: View, TunerDelegate {
     @State var tuningNotes = [Note]()
     @State var isOffScale: Int = 0
     @State var segment: Int = 0
+    @State private var selectedStringIndex = 0
 
     @StateObject private var prefsManager = UserPreferencesManager.manager
-    @State private var selectedStringIndex = 0
 
     var stringName: String {
         let tuningName = TuningName.init(rawValue: prefsManager.selectedTuningIndex)!
@@ -430,3 +431,5 @@ struct TunerView: View {
         return darkRedColor
     }
 }
+
+

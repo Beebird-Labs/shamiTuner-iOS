@@ -1,0 +1,115 @@
+{
+  "identifier" : "0243C659",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "6479183914",
+      "localizations" : [
+        {
+          "description" : "Let me know you can't live without shamiTuner",
+          "displayName" : "Can't live without it",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.cstoffel.shamituner.cantlive",
+      "referenceName" : "Can't live without it",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : false,
+      "internalID" : "6479183515",
+      "localizations" : [
+        {
+          "description" : "Let me know you like shamiTuner",
+          "displayName" : "Like it!",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.cstoffel.shamituner.likeit",
+      "referenceName" : "Like It",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : false,
+      "internalID" : "6479183842",
+      "localizations" : [
+        {
+          "description" : "Let me know you love shamiTuner",
+          "displayName" : "Love it!",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.cstoffel.shamituner.loveit",
+      "referenceName" : "Love it",
+      "type" : "Consumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6479182889",
+    "_developerTeamID" : "LGVLMB428S",
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 731827474.39362204,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Load Products"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Purchase"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Verification"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Store Sync"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Subscription Status"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Transaction"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Manage Subscriptions Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Refund Request Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Offer Code Redeem Sheet"
+      }
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}
