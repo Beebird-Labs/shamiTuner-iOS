@@ -35,7 +35,7 @@ class Tuner: NSObject {
     let tappableNodeC: Fader
     let silence: Fader
     var tracker: PitchTap!
-    var data = TunerData()
+    var lastUpdateTime = Date.distantPast
     
     override init() {
         guard let input = engine.input else { fatalError() }
@@ -57,6 +57,10 @@ class Tuner: NSObject {
                 self.update(pitch[0], amp[0])
             }
         }
+        start()
+    }
+
+    func start() {
         do {
             try engine.start()
         } catch {
@@ -65,20 +69,28 @@ class Tuner: NSObject {
         tracker.start()
     }
     
-    func update(_ pitch: AUValue, _ amp: AUValue) {
-        // Reduces sensitivity to background noise to prevent random / fluctuating data.
-        guard amp > 0.1 else { return }
-        
-        data.pitch = pitch
-        data.amplitude = amp
-        
-
-        data.frequency = pitch
-
-        timerFired(frequency: Double(pitch), amplitude: Double(amp));
+    func stop() {
+        tracker.stop()
+        engine.stop()
     }
     
-    func timerFired(frequency : Double, amplitude : Double) {
+    func update(_ pitch: AUValue, _ amp: AUValue) {
+        let timeSinceLast = Date.now.timeIntervalSince(lastUpdateTime)
+        if (timeSinceLast < 0.25) {
+            return
+        }
+        lastUpdateTime = Date.now
+        
+        // Reduces sensitivity to background noise to prevent random / fluctuating data.
+        guard amp > 0.1 else {
+            self.delegate?.tunerTimerFired(frequency: 0, note: Note.from(letter: .C, accidental: .flat, octave: 3), distance: -1000,
+                                           amplitude: 0)
+            return
+        }
+        
+        let frequency = Double(pitch)
+        let amplitude = Double(amp)
+        
         let note = Note.closestTo(frequency: frequency)
         let distance = frequency - note.frequency
         
