@@ -40,20 +40,22 @@ struct ContentView: View, TunerDelegate {
     let stringNames = ["ichi no ito", "ni no ito", "san no ito"]
     let japanseStringNames = ["一の糸", "二の糸", "三の糸"]
     let maxDiff = 60.0
-
+    
+    @Environment(\.scenePhase) var scenePhase
     
     @State private var selectedStringIndex = 0
     @State private var percentFromPerfect: Double = -1.0
     @State private var centsOff: Double = -80
+    @State private var lastCents = 0.0
     private var tuner: Tuner = Tuner()
-
+    
     @StateObject private var prefsManager = UserPreferencesManager.manager
     
     
     var stringName: String {
         return prefsManager.showJapaneseNames ? "\(japanseStringNames[selectedStringIndex])" : "\(stringNames[selectedStringIndex])"
     }
-
+    
     var tuningName: TuningName {
         return TuningName.init(rawValue: prefsManager.selectedTuningIndex)!
     }
@@ -150,21 +152,45 @@ struct ContentView: View, TunerDelegate {
                 TunerView(noteName: noteName, percentFromPerfect: $percentFromPerfect, centsOff: $centsOff)
                 Spacer()
             }
-        }.onAppear {
-            tuner.delegate = self
-            tuner.start()
-        }.onDisappear() {
-            tuner.delegate = nil
-            tuner.stop()
+        }
+        .onChange(of: scenePhase) { oldPhase, newPhase in
+            if newPhase == .active {
+                startTuner()
+            } else if newPhase == .background {
+                stopTuner()
+            }
         }
     }
     
-    func tunerTimerFired(frequency: Double, note: Note, distance: Double, amplitude: Double) {
+    func startTuner() {
+        UIApplication.shared.isIdleTimerDisabled = true
+        tuner.delegate = self
+        tuner.start()
+    }
+    
+    func stopTuner() {
+        UIApplication.shared.isIdleTimerDisabled = false
+        tuner.delegate = nil
+        tuner.stop()
+    }
+    
+    func tunerUpdated(frequency: Double, note: Note, distance: Double, amplitude: Double) {
+        if frequency == 0 && amplitude == 0 {
+            centsOff = 80
+            percentFromPerfect = -1.0
+            return
+        }
+        let cents = 1200.0 * log2(tuningNoteForString(string: selectedStringIndex).frequency / frequency)
+        if abs(cents - lastCents) <= 3 {
+            return
+        }
+        lastCents = cents
+
         if prefsManager.automaticModeOn {
             setPitchForAutomaticMode(frequency: note.frequency + distance)
         }
         
-        let cents = 1200.0 * log2(tuningNoteForString(string: selectedStringIndex).frequency / frequency)
+        
         centsOff = cents * -1
         percentFromPerfect = clamp(centsOff / 60, minValue: -1.0, maxValue: 1.0)
     }

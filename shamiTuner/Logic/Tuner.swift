@@ -11,7 +11,7 @@ import AudioKitEX
 import Tonic
 
 protocol TunerDelegate {
-    func tunerTimerFired(frequency: Double, note: Note, distance: Double, amplitude: Double)
+    func tunerUpdated(frequency: Double, note: Note, distance: Double, amplitude: Double)
 }
 
 struct TunerData {
@@ -26,33 +26,29 @@ class Tuner: NSObject {
     static let shared = Tuner()
     var delegate: TunerDelegate?
     //
-    let engine = AudioEngine()
-    let initialDevice: Device
+    var engine: AudioEngine!
     //
-    let mic: AudioEngine.InputNode
-    let tappableNodeA: Fader
-    let tappableNodeB: Fader
-    let tappableNodeC: Fader
-    let silence: Fader
     var tracker: PitchTap!
     var lastUpdateTime = Date.distantPast
+    var timer: Timer?
     
     override init() {
+        #if targetEnvironment(simulator)
+        super.init()
+        return
+        #endif
+
+        engine = AudioEngine()
         guard let input = engine.input else { fatalError() }
         
-        guard let device = engine.inputDevice else { fatalError() }
-        
-        initialDevice = device
-        
-        mic = input
-        tappableNodeA = Fader(mic)
-        tappableNodeB = Fader(tappableNodeA)
-        tappableNodeC = Fader(tappableNodeB)
-        silence = Fader(tappableNodeC, gain: 0)
+        let tappableNodeA = Fader(input)
+        let tappableNodeB = Fader(tappableNodeA)
+        let tappableNodeC = Fader(tappableNodeB)
+        let silence = Fader(tappableNodeC, gain: 0)
         engine.output = silence
         super.init()
         
-        tracker = PitchTap(mic) { pitch, amp in
+        tracker = PitchTap(input) { pitch, amp in
             DispatchQueue.main.async {
                 self.update(pitch[0], amp[0])
             }
@@ -61,32 +57,45 @@ class Tuner: NSObject {
     }
 
     func start() {
+        #if targetEnvironment(simulator)
+        return
+        #endif
+
         do {
             try engine.start()
         } catch {
             print(error)
         }
         tracker.start()
+        resetTimer()
+    }
+    
+    func resetTimer() {
+        if timer != nil {
+            timer?.invalidate()
+            timer = nil
+        }
+        timer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: false)  { [weak self] timer in
+            self?.delegate?.tunerUpdated(frequency: 0, note: Note.from(letter: .C, accidental: .natural, octave: 3), distance: 1000,
+                                           amplitude: 0)
+        }
     }
     
     func stop() {
         tracker.stop()
         engine.stop()
+        if timer != nil {
+            timer?.invalidate()
+            timer = nil
+        }
     }
     
     func update(_ pitch: AUValue, _ amp: AUValue) {
-        let timeSinceLast = Date.now.timeIntervalSince(lastUpdateTime)
-        if (timeSinceLast < 0.25) {
-            return
-        }
-        lastUpdateTime = Date.now
-        
         // Reduces sensitivity to background noise to prevent random / fluctuating data.
         guard amp > 0.1 else {
-            self.delegate?.tunerTimerFired(frequency: 0, note: Note.from(letter: .C, accidental: .flat, octave: 3), distance: -1000,
-                                           amplitude: 0)
             return
         }
+        resetTimer()
         
         let frequency = Double(pitch)
         let amplitude = Double(amp)
@@ -95,7 +104,7 @@ class Tuner: NSObject {
         let distance = frequency - note.frequency
         
         /* Call the delegate. */
-        self.delegate?.tunerTimerFired(frequency: frequency, note: note, distance: distance,
+        self.delegate?.tunerUpdated(frequency: frequency, note: note, distance: distance,
                                        amplitude: amplitude)
     }
 }
