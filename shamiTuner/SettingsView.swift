@@ -53,38 +53,38 @@ struct SettingsView: View {
             }
             .navigationTitle("Settings")
             .overlay {
+                
+                if showTips {
+                    Color.black.opacity(0.8)
+                        .ignoresSafeArea()
+                        .transition(.opacity)
+                        .onTapGesture {
+                            showTips.toggle()
+                            
+                        }
+                    cardView
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
+            }
+            .animation(.spring(), value: showTips)
+            .animation(.spring(), value: showThanks)
+            .onChange(of: store.action) { action in
+                
+                if action == .successful {
+                    
+                    showTips = false
+                    
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                         
-                        if showTips {
-                            Color.black.opacity(0.8)
-                                .ignoresSafeArea()
-                                .transition(.opacity)
-                                .onTapGesture {
-                                    showTips.toggle()
-                                    
-                                }
-                            cardVw
-                                .transition(.move(edge: .bottom).combined(with: .opacity))
-                        }
-                    }
-                    .animation(.spring(), value: showTips)
-                    .animation(.spring(), value: showThanks)
-                    .onChange(of: store.action) { action in
-                                    
-                        if action == .successful {
-                            
-                            showTips = false
-                            
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                                
-                                showThanks.toggle()
-
-                            }
-                            
-                            store.reset()
-                        }
+                        showThanks.toggle()
                         
                     }
-                    .alert(isPresented: $store.hasError, error: store.error) { }
+                    
+                    store.reset()
+                }
+                
+            }
+            .alert(isPresented: $store.hasError, error: store.error) { }
         }
     }
 }
@@ -96,7 +96,7 @@ struct SettingsView: View {
 
 private extension SettingsView {
     
-    var cardVw: some View {
+    var cardView: some View {
         
         VStack(spacing: 8) {
             

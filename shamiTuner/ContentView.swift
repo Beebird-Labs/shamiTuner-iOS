@@ -154,10 +154,14 @@ struct ContentView: View, TunerDelegate {
             }
         }
         .onChange(of: scenePhase) { oldPhase, newPhase in
-            if newPhase == .active {
+            switch newPhase {
+            case .active,.inactive:
                 startTuner()
-            } else if newPhase == .background {
+                break
+            case .background:
                 stopTuner()
+            @unknown default:
+                fatalError()
             }
         }
     }
@@ -298,25 +302,24 @@ struct TunerView : View {
                     Spacer()
                 }
                 GeometryReader { geometry in
+                    let isPerfect = abs(centsOff) < 3
                     let half = (geometry.size.width / 2.0) - 15
                     let offset = half * percentFromPerfect
-                    let leftOffset = max(half + offset - 3, 0)
-                    let rightOffset = max(half - offset - 3, 0)
-                    let indicatorColor: Color = abs(centsOff) < 5 ? Color.green :
+                    let leftOffset = isPerfect ? half : max(half + offset - 3, 0)
+                    let rightOffset = isPerfect ? half : max(half - offset - 3, 0)
+                    let indicatorColor: Color = abs(centsOff) < 3 ? Color.green :
                     abs(percentFromPerfect) < 0.5 ? Color.yellow : Color.red
                     HStack {
                         Rectangle()
                             .fill(.clear)
                             .frame(width: max(leftOffset, 0), height: 100)
-                            .cornerRadius(2)
                         Rectangle()
                             .fill(indicatorColor)
-                            .frame(width: 6, height: 100)
-                            .cornerRadius(3)
+                            .frame(width: isPerfect ? 12 : 6, height: 100)
+                            .cornerRadius(isPerfect ? 6 : 3)
                         Rectangle()
                             .fill(.clear)
                             .frame(width: max(rightOffset, 0), height: 100)
-                            .cornerRadius(2)
                     }
                     .frame(width: geometry.size.width)
                 }

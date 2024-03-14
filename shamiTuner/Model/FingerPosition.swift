@@ -9,9 +9,7 @@
 import UIKit
 
 struct FingerPosition: Codable {
-    var position: Int
-    var isOptional: Bool?
-    var instructions: String
+    var position: String
     var noteString: String
     var octave: Int
     var accidental: String?
@@ -21,8 +19,6 @@ struct FingerPosition: Codable {
         case noteString = "note"
         case accidental
         case octave
-        case isOptional = "is_optional"
-        case instructions
     }
     
     var note: Note {

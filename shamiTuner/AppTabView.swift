@@ -15,7 +15,11 @@ struct AppTabView: View {
         TabView(content:  {
             ContentView()
                 .tabItem {
-                    Label("Tuning", systemImage: "tuningfork")
+                    Label("Tuning", image: "tuningfork_tab")
+                }
+            PositionsView()
+                .tabItem {
+                    Label("Finger Positions", image: "three_fingers")
                 }
             SettingsView()
                 .tabItem {

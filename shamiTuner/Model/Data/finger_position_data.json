@@ -1,158 +1,137 @@
 [
     {
-        "position": 0,
+        "position": "0",
         "note": "C",
         "octave": 3,
-        "instructions": "This mode will allow you to find the correct location for each finger position on the neck of your shamisen. We'll start by tuning the ichi-no-ito. Pluck the open string and tune until you get a match."
     },
     {
-        "position": 1,
+        "position": "1",
         "note": "C",
         "accidental": "♯",
         "octave": 3,
-        "instructions": "Depress the ichi-no-ito near the top and pluck the string. Continue moving your finger up or down slowly and plucking the string until you get a match. Mark this as position 1 and hit 'Next'"
     },
     {
-        "position": 2,
+        "position": "2",
         "note": "D",
         "octave": 3,
-        "instructions": "Find a match and mark this as position 2 and hit 'Next'"
     },
     {
-        "position": 3,
+        "position": "3",
         "note": "D",
         "accidental": "♯",
         "octave": 3,
-        "instructions": "Find a match and mark this as position 3 and hit 'Next'"
     },
     {
-        "position": -1,
-        "is_optional": true,
+        "position": "♯",
         "note": "E",
         "octave": 3,
-        "instructions": "This position is optional. If you want to mark it, find a match and mark this position with a '♯' and hit 'Next'"
     },
     {
-        "position": 4,
+        "position": "4",
         "note": "F",
         "octave": 3,
-        "instructions": "Find a match and mark this as position 4 and hit 'Next'"
     },
     {
-        "position": 5,
+        "position": "5",
         "note": "F",
         "accidental": "♯",
         "octave": 3,
-        "instructions": "Find a match and mark this as position 5 and hit 'Next'"
     },
     {
-        "position": 6,
+        "position": "6",
         "note": "G",
         "octave": 3,
-        "instructions": "Find a match and mark this as position 6 and hit 'Next'"
     },
     {
-        "position": 7,
+        "position": "7",
         "note": "G",
         "accidental": "♯",
         "octave": 3,
-        "instructions": "Find a match and mark this as position 7 and hit 'Next'"
     },
     {
-        "position": 8,
+        "position": "8",
         "note": "A",
         "octave": 3,
-        "instructions": "Find a match and mark this as position 8 and hit 'Next'"
     },
     {
-        "position": 9,
+        "position": "9",
         "note": "A",
         "accidental": "♯",
         "octave": 3,
-        "instructions": "Find a match and mark this as position 9 and hit 'Next'"
     },
     {
-        "position": -1,
+        "position": "b",
         "note": "B",
         "octave": 3,
-        "instructions": "This position is optional. If you want to mark it, find a match and mark this position with a 'b' and hit 'Next'"
     },
     {
-        "position": 10,
+        "position": "10",
         "note": "C",
         "octave": 4,
-        "instructions": "Find a match and mark this as position 10 and hit 'Next'"
     },
     {
-        "position": 11,
+        "position": "11",
         "note": "C",
         "accidental": "♯",
         "octave": 4,
-        "instructions": "Find a match and mark this as position 11 and hit 'Next'"
     },
     {
-        "position": 12,
+        "position": "12",
         "note": "D",
         "octave": 4,
-        "instructions": "Find a match and mark this as position 12 and hit 'Next'"
     },
     {
-        "position": 13,
+        "position": "13",
         "note": "D",
         "accidental": "♯",
         "octave": 4,
-        "instructions": "Find a match and mark this as position 13 and hit 'Next'"
     },
     {
-        "position": -1,
-        "is_optional": true,
+        "position": "♯",
         "note": "E",
         "octave": 4,
-        "instructions": "This position is optional. If you want to mark it, find a match and mark this position with a '♯' and hit 'Next'"
     },
     {
-        "position": 14,
+        "position": "14",
         "note": "F",
         "octave": 4,
-        "instructions": "Find a match and mark this as position 14 and hit 'Next'"
     },
     {
-        "position": 15,
+        "position": "15",
         "note": "F",
         "accidental": "♯",
         "octave": 4,
-        "instructions": "Find a match and mark this as position 15 and hit 'Next'"
     },
     {
-        "position": 16,
+        "position": "16",
         "note": "G",
         "octave": 4,
-        "instructions": "Find a match and mark this as position 16 and hit 'Next'"
     },
     {
-        "position": 17,
-        "note": "A",
-        "accidental": "♭",
+        "position": "17",
+        "note": "G",
+        "accidental": "♯",
         "octave": 4,
-        "instructions": "Find a match and mark this as position 17 and hit 'Next'"
     },
     {
-        "position": 18,
+        "position": "18",
         "note": "A",
         "octave": 4,
-        "instructions": "Find a match and mark this as position 18 and hit 'Next'"
     },
     {
-        "position": 19,
+        "position": "19",
+        "note": "A",
+        "accidental": "♯",
+        "octave": 4,
+    },
+    {
+        "position": "20",
         "note": "B",
-        "accidental": "♭",
         "octave": 4,
-        "instructions": "Find a match and mark this as position 19 and hit 'Next'"
     },
     {
-        "position": 20,
+        "position": "21",
         "note": "C",
         "octave": 5,
-        "instructions": "Find a match and mark this as position 20. Then you're done!"
     }
 ]
