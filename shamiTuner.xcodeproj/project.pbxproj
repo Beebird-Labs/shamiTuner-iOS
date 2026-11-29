@@ -14,6 +14,7 @@
 		8362AFD02B9D6CCD00DA5F07 /* AppTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8362AFCF2B9D6CCD00DA5F07 /* AppTabView.swift */; };
 		8370E6762B9D2C3000E05F18 /* Color+Extras.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8370E6752B9D2C3000E05F18 /* Color+Extras.swift */; };
 		8370E6782B9D487500E05F18 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8370E6772B9D487500E05F18 /* SettingsView.swift */; };
+		C0570A1E2F00000000000002 /* CustomTuningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0570A1E2F00000000000001 /* CustomTuningView.swift */; };
 		83AC03A42BA259E500A3868F /* PositionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83AC03A32BA259E500A3868F /* PositionsView.swift */; };
 		83E32F932B9D082A00D29412 /* shamiTunerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32F922B9D082A00D29412 /* shamiTunerApp.swift */; };
 		83E32F952B9D082A00D29412 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32F942B9D082A00D29412 /* ContentView.swift */; };
@@ -41,6 +42,7 @@
 		8362AFCF2B9D6CCD00DA5F07 /* AppTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTabView.swift; sourceTree = "<group>"; };
 		8370E6752B9D2C3000E05F18 /* Color+Extras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Extras.swift"; sourceTree = "<group>"; };
 		8370E6772B9D487500E05F18 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		C0570A1E2F00000000000001 /* CustomTuningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomTuningView.swift; sourceTree = "<group>"; };
 		83AC03A32BA259E500A3868F /* PositionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PositionsView.swift; sourceTree = "<group>"; };
 		83E32F8F2B9D082A00D29412 /* shamiTuner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = shamiTuner.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		83E32F922B9D082A00D29412 /* shamiTunerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = shamiTunerApp.swift; sourceTree = "<group>"; };
@@ -104,6 +106,7 @@
 				8362AFCF2B9D6CCD00DA5F07 /* AppTabView.swift */,
 				835CFF952B9EC1B100A60A13 /* TipsStore.swift */,
 				8370E6772B9D487500E05F18 /* SettingsView.swift */,
+				C0570A1E2F00000000000001 /* CustomTuningView.swift */,
 				835CFF972B9EC20600A60A13 /* shamiTuner.storekit */,
 			);
 			path = shamiTuner;
@@ -245,6 +248,7 @@
 				8370E6762B9D2C3000E05F18 /* Color+Extras.swift in Sources */,
 				8362AFCA2B9D654B00DA5F07 /* AboutView.swift in Sources */,
 				8370E6782B9D487500E05F18 /* SettingsView.swift in Sources */,
+				C0570A1E2F00000000000002 /* CustomTuningView.swift in Sources */,
 				835CFF962B9EC1B100A60A13 /* TipsStore.swift in Sources */,
 				83E32FD92B9D09E800D29412 /* Bundle+Extras.swift in Sources */,
 				83E32FDA2B9D09E800D29412 /* UIColor+Extras.swift in Sources */,

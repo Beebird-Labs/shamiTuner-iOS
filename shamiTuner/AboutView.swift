@@ -17,7 +17,7 @@ struct AboutView: View {
                     .padding(.top, 10)
                     .padding(.bottom, 40)
                     .padding(.horizontal, 20)
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(Color.ink)
                 Text("© 2024 bee bird studio")
                     .padding(.bottom, 20)
                 NavigationLink("Acknowledgements") {
@@ -25,7 +25,8 @@ struct AboutView: View {
                 }
                 Spacer()
             }
-            Spacer()
+            .frame(maxWidth: .infinity)
+            .paperBackground()
     }
 }
 

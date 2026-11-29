@@ -19,3 +19,5 @@ extension Color {
         )
     }
 }
+
+// App palette (`Color.paper`, `.ink`, `.gold`, `.matcha`) comes from generated asset-catalog symbols.

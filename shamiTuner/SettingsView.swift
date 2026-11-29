@@ -12,28 +12,71 @@ struct SettingsView: View {
     @Bindable private var prefsManager = UserPreferencesManager.manager
     @State private var showTips = false
     @State private var showThanks = false
+    @State private var showCustomTunings = false
     @Environment(TipsStore.self) private var store
-    
-    var tuningOptions = ["niagari", "honchoushi", "sansagari"]
-    var japaneseTuningOptions = ["二上り", "本調子", "三上り"]
-    
+
+    private enum TuningChoice: Hashable {
+        case preset(TuningName)
+        case custom(UUID)
+        case editCustom
+    }
+
+    /// Presets and saved custom tunings select a tuning; "Custom tunings" opens the list instead.
+    private var tuningSelection: Binding<TuningChoice> {
+        Binding {
+            if let custom = prefsManager.selectedCustomTuning { return .custom(custom.id) }
+            return .preset(prefsManager.selectedTuning)
+        } set: { choice in
+            switch choice {
+            case .preset(let tuning): prefsManager.selectPreset(tuning)
+            case .custom(let id): prefsManager.selectCustomTuning(id: id)
+            case .editCustom: showCustomTunings = true
+            }
+        }
+    }
+
     var body: some View {
         @Bindable var store = store
         NavigationStack {
             Form {
                 Section(header: Spacer()) {
-                    HStack{
-                        Picker(selection: $prefsManager.selectedTuningIndex, label: Text("Tuning")) {
-                            ForEach(0 ..< 3) {
-                                Text(prefsManager.showJapaneseNames ? self.japaneseTuningOptions[$0] : self.tuningOptions[$0])
+                    Picker("Tuning", selection: tuningSelection) {
+                        ForEach(TuningName.allCases, id: \.rawValue) { tuning in
+                            Text(tuning.displayName)
+                                .tag(TuningChoice.preset(tuning))
+                        }
+                        if !prefsManager.customTunings.isEmpty {
+                            Section {
+                                ForEach(prefsManager.customTunings) { tuning in
+                                    Text(tuning.displayName).tag(TuningChoice.custom(tuning.id))
+                                }
                             }
                         }
-                    }
-                    HStack{
-                        Toggle(isOn: $prefsManager.showJapaneseNames) {
-                            Text("Japanese names")
+                        Section {
+                            Text("Custom tunings…")
+                                .tag(TuningChoice.editCustom)
                         }
                     }
+                }
+                Section {
+                    Picker("Key", selection: $prefsManager.selectedBaseNoteIndex) {
+                        ForEach(0..<ShamisenKey.count, id: \.self) { index in
+                            Text(ShamisenKey.pickerName(forIndex: index))
+                                .tag(index)
+                        }
+                    }
+                    .disabled(prefsManager.isCustomTuningSelected)
+                    Stepper(value: $prefsManager.tuningBaseFrequency,
+                            in: UserPreferencesManager.referenceRange, step: 1) {
+                        Text("A4 = \(Int(prefsManager.tuningBaseFrequency)) Hz")
+                            .monospacedDigit()
+                    }
+                } header: {
+                    Text("Pitch")
+                } footer: {
+                    Text(prefsManager.isCustomTuningSelected
+                         ? "The custom tuning sets its own notes, so the key does not apply."
+                         : "The key sets the pitch of ichi no ito.")
                 }
                 Section{
                     HStack{
@@ -52,6 +95,8 @@ struct SettingsView: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .paperBackground()
             .navigationTitle("Settings")
             .overlay {
                 
@@ -79,6 +124,9 @@ struct SettingsView: View {
                 }
             }
             .alert(isPresented: $store.hasError, error: store.error) { }
+            .sheet(isPresented: $showCustomTunings) {
+                CustomTuningsView()
+            }
         }
     }
 }

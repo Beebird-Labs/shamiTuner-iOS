@@ -8,16 +8,17 @@
 import SwiftUI
 
 struct PositionsView: View {
-    let maxDiff = 60.0
-    
     @State private var positionIndex = 0
-    @State private var percentFromPerfect: Double = -1.0
-    @State private var centsOff: Double = -80
-    @State private var lastCents = 0.0
+    @State private var meter = TuningMeter.silent
     @State private var showTips = true
 
     private let tuner = Tuner.shared
     private let fingerPositions = FingerPosition.all
+
+    /// Target for the current position, transposed to the current pitch of ichi no ito.
+    private var targetNote: Note {
+        fingerPositions[positionIndex].note(base: Tuning.currentBaseNote)
+    }
         
     var body: some View {
         ZStack {
@@ -26,14 +27,16 @@ struct PositionsView: View {
                     .renderingMode(.template)
                     .resizable()
                     .aspectRatio(contentMode: .fit)
-                    .padding(40)
-                    .foregroundStyle(Color.primary)
+                    .padding(.horizontal, 60)
+                    .padding(.top, 8)
+                    .foregroundStyle(Color.ink)
                 Spacer()
-                Text("Position Name: \"\(fingerPositions[positionIndex].position)\" \nNote: \(fingerPositions[positionIndex].noteString)\(fingerPositions[positionIndex].accidental ?? "")")
-                    .font(.custom("Galvji", size: 30))
+                Text("Position Name: \"\(fingerPositions[positionIndex].position)\" \nNote: \(targetNote.description)")
+                    .font(.system(size: 28, design: .serif))
+                    .foregroundStyle(Color.ink)
                     .padding(20)
                     .multilineTextAlignment(.center)
-                TunerView(noteName: "", percentFromPerfect: $percentFromPerfect, centsOff: $centsOff)
+                TunerView(noteName: "", meter: meter, status: tuner.status)
                 Spacer()
                 Button {
                     if  positionIndex + 1 >= fingerPositions.count {
@@ -43,17 +46,22 @@ struct PositionsView: View {
                     }
                 } label: {
                     Text(positionIndex + 1 >= fingerPositions.count ? "start over" : "next")
-                        .font(.custom("Galvji", size: 20))
+                        .font(.system(size: 20, weight: .medium))
                         .padding(.horizontal, 12)
                         .padding(.vertical, 4)
                 }
-                .modernButtonStyle()
+                .modernButtonStyle(prominent: true)
+                .tint(.ink)
                 .padding(20)
                 Spacer()
             }
         }
+        .paperBackground()
         .onChange(of: tuner.reading) { _, reading in
             tunerUpdated(reading)
+        }
+        .onChange(of: positionIndex) { _, _ in
+            tunerUpdated(tuner.reading)
         }
         .overlay {
             if showTips {
@@ -72,27 +80,8 @@ struct PositionsView: View {
     }
     
     func tunerUpdated(_ reading: TunerReading) {
-        let frequency = reading.frequency
-        if reading.isSilence {
-            centsOff = 80
-            percentFromPerfect = -1.0
-            return
-        }
-        
-        let note = fingerPositions[positionIndex].note
-        
-        let cents = 1200.0 * log2(note.frequency / frequency)
-        if abs(cents - lastCents) <= 3 {
-            return
-        }
-        lastCents = cents
-
-        centsOff = cents * -1
-        percentFromPerfect = clamp(centsOff / 60, minValue: -1.0, maxValue: 1.0)
-    }
-    
-    public func clamp<T>(_ value: T, minValue: T, maxValue: T) -> T where T : Comparable {
-        return min(max(value, minValue), maxValue)
+        // No octave folding here: positions an octave apart must not read as matches.
+        meter = TuningMeter(reading: reading, target: targetNote, foldOctaves: false)
     }
 }
 
