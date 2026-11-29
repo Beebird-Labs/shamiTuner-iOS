@@ -7,206 +7,160 @@
 //
 
 import Foundation
-import Tonic
 
 enum Letter: CaseIterable {
-    case C
-    case D
-    case E
-    case F
-    case G
-    case A
-    case B
+    case C, D, E, F, G, A, B
+
+    /// Semitones above C in the same octave.
+    var semitone: Int {
+        switch self {
+        case .C: 0
+        case .D: 2
+        case .E: 4
+        case .F: 5
+        case .G: 7
+        case .A: 9
+        case .B: 11
+        }
+    }
+
+    var symbol: String { "\(self)" }
+
+    init?(string: String) {
+        guard let first = string.uppercased().first,
+              let letter = Letter.allCases.first(where: { $0.symbol == String(first) }) else { return nil }
+        self = letter
+    }
+
+    /// Lenient parse used for bundled data; unknown input falls back to C.
+    static func fromString(_ string: String) -> Letter {
+        guard let letter = Letter(string: string) else {
+            assertionFailure("Unknown note letter \(string)")
+            return .C
+        }
+        return letter
+    }
 }
 
 enum Accidental {
     case sharp
     case flat
     case natural
+
+    var offset: Int {
+        switch self {
+        case .sharp: 1
+        case .flat: -1
+        case .natural: 0
+        }
+    }
+
+    static func fromString(_ string: String) -> Accidental {
+        switch string {
+        case "♯", "#": .sharp
+        case "♭", "b": .flat
+        default: .natural
+        }
+    }
 }
 
-class Note : Equatable {
-    let letter: Letter
-    let accidental: Accidental
-    let octave: Int
-    let frequency: Double
-    static var _notes = [Note]()
-    
-    static var _calculatedBaseFrequency = 440.0
-    static var baseFrequency = 440.0
-    
-    static var allNotes: [Note] {
-        if (_notes.isNotEmpty && _calculatedBaseFrequency == baseFrequency) {
-            return _notes
-        }
-        var notes = [Note]()
-        var count: Double = -57
-        for octave in 0..<9 {
-            for letter in Letter.allCases {
-                var newFreq = baseFrequency * pow(2.0, count/12.0)
-                notes.append(Note(letter: letter, accidental: .natural, octave: octave, frequency: newFreq))
-                count += 1
-                if ![Letter.B, Letter.E].contains(letter) {
-                    newFreq = baseFrequency * pow(2.0, count/12.0)
-                    notes.append(Note(letter: letter, accidental: .sharp, octave: octave, frequency: newFreq))
-                    count += 1
-                }
-            }
-        }
-        _calculatedBaseFrequency = baseFrequency
-        _notes = notes
-        return notes
+/// An equal-tempered note, identified by its MIDI number (C4 = 60, A4 = 69).
+/// Notes are always spelled with sharps.
+struct Note: Hashable, Comparable, CustomStringConvertible {
+    /// C0 ... B8: the range the tuner works in.
+    static let validRange = 12...119
+
+    let midi: Int
+
+    init(midi: Int) {
+        self.midi = min(max(midi, Note.validRange.lowerBound), Note.validRange.upperBound)
     }
-    
-    fileprivate init(letter: Letter, accidental: Accidental, octave: Int, frequency: Double) {
-        self.letter = letter
-        self.accidental = accidental
-        self.octave = octave
-        self.frequency = frequency
+
+    /// The A4 reference pitch the app is calibrated to.
+    static var referenceA4: Double {
+        UserPreferencesManager.manager.tuningBaseFrequency
     }
-    
-    static func from(letter: Letter, accidental: Accidental, octave: Int) -> Note {
-        for note in allNotes {
-            if note.letter == letter && note.accidental == accidental && note.octave == octave {
-                return note
-            }
-        }
-        return allNotes.first!
-    }
-    
-    func shiftUp(interval: Interval) -> Note {
-        let index = Note.allNotes.firstIndex(of: self) ?? 0 // I really shouldn't do this
-        return Note.allNotes[index + interval.semitones]
-    }
-    
-    var persistableDescription: String {
-        var returnValue = ""
-        switch letter {
-        case Letter.A:
-            returnValue.append("A")
-            break
-        case Letter.B:
-            returnValue.append("B")
-            break
-        case Letter.C:
-            returnValue.append("C")
-            break
-        case Letter.D:
-            returnValue.append("D")
-            break
-        case Letter.E:
-            returnValue.append("E")
-            break
-        case Letter.F:
-            returnValue.append("F")
-            break
-        case Letter.G:
-            returnValue.append("G")
-            break
-        }
-        switch accidental {
-        case Accidental.sharp:
-            returnValue.append("#")
-            break
-        case Accidental.flat:
-            returnValue.append("b")
-            break
-        default:
-            break
-            
-        }
-        return returnValue
-    }
-    
+
+    // MARK: Spelling
+
+    private static let sharpSpelling: [(Letter, Accidental)] = [
+        (.C, .natural), (.C, .sharp), (.D, .natural), (.D, .sharp), (.E, .natural), (.F, .natural),
+        (.F, .sharp), (.G, .natural), (.G, .sharp), (.A, .natural), (.A, .sharp), (.B, .natural),
+    ]
+
+    var octave: Int { midi / 12 - 1 }
+    var letter: Letter { Note.sharpSpelling[midi % 12].0 }
+    var accidental: Accidental { Note.sharpSpelling[midi % 12].1 }
+
+    /// Display name, e.g. "C♯".
     var description: String {
-        var returnValue = ""
-        switch letter {
-        case Letter.A:
-            returnValue.append("A")
-            break
-        case Letter.B:
-            returnValue.append("B")
-            break
-        case Letter.C:
-            returnValue.append("C")
-            break
-        case Letter.D:
-            returnValue.append("D")
-            break
-        case Letter.E:
-            returnValue.append("E")
-            break
-        case Letter.F:
-            returnValue.append("F")
-            break
-        case Letter.G:
-            returnValue.append("G")
-            break
-        }
-        switch accidental {
-        case Accidental.sharp:
-            returnValue.append("♯")
-            break
-        case Accidental.flat:
-            returnValue.append("♭")
-            break
-        default:
-            break
-            
-        }
-        return returnValue
+        letter.symbol + (accidental == .sharp ? "♯" : "")
     }
-    
-    static func fromString(_ noteString: String) -> Note {
-        let letter = Letter.fromString(String(noteString.first!))
+
+    /// Display name with octave, e.g. "C♯3".
+    var nameWithOctave: String { "\(description)\(octave)" }
+
+    /// ASCII name with octave, e.g. "C#3". Round-trips through `fromString`.
+    var persistableDescription: String {
+        letter.symbol + (accidental == .sharp ? "#" : "") + "\(octave)"
+    }
+
+    // MARK: Construction
+
+    /// Flats are converted to their enharmonic sharp (B♭3 → A♯3).
+    static func from(letter: Letter, accidental: Accidental, octave: Int) -> Note {
+        Note(midi: (octave + 1) * 12 + letter.semitone + accidental.offset)
+    }
+
+    /// Parses "C3", "C#3", "C♯3", "Bb2" or "B♭2". The octave defaults to 3 when omitted.
+    static func fromString(_ string: String) -> Note? {
+        var rest = Substring(string.trimmingCharacters(in: .whitespaces))
+        guard let first = rest.first, let letter = Letter(string: String(first)) else { return nil }
+        rest = rest.dropFirst()
         var accidental = Accidental.natural
-        if noteString.count > 1 {
-            let index = noteString.index(noteString.startIndex, offsetBy: 1)
-            let accidentalString = String(noteString[index])
-            accidental = Accidental.fromString(accidentalString)
+        if let next = rest.first, "#♯b♭".contains(next) {
+            accidental = Accidental.fromString(String(next))
+            rest = rest.dropFirst()
         }
-        return Note.from(letter: letter, accidental: accidental, octave: 3)
-    }
-    
-    static func closestTo(frequency: Double) -> Note {
-        // Find the octave
-        var found = false
-        var octave = 0
-        while !found {
-            octave += 1
-            let freq = Note.from(letter: .C, accidental: .natural, octave: octave).frequency
-            if (freq > frequency) {
-                octave -= 1
-                found = true
-            }
+        let octave: Int
+        if rest.isEmpty {
+            octave = 3
+        } else if let parsed = Int(rest) {
+            octave = parsed
+        } else {
+            return nil
         }
-        
-        var note = Note.from(letter: .C, accidental: .natural, octave: octave)
-        var lastNote = Note.from(letter: .C, accidental: .natural, octave: octave)
-        var distance = note.frequency - frequency
-        var lastDistance: Double = 0
-        while distance < 0 {
-            lastDistance = distance
-            lastNote = note
-            note = note.upOneSemiTone()
-            distance = note.frequency - frequency
-        }
-        return (abs(lastDistance) < distance) ? lastNote : note
+        return from(letter: letter, accidental: accidental, octave: octave)
     }
-    
-    func upOneSemiTone() -> Note {
-        let index = Note.allNotes.firstIndex(of: self) ?? 0 // I really shouldn't do this
-        return Note.allNotes[index + 1]
+
+    // MARK: Pitch
+
+    var frequency: Double { frequency(a4: Note.referenceA4) }
+
+    func frequency(a4: Double) -> Double {
+        a4 * pow(2.0, Double(midi - 69) / 12.0)
     }
-    
-    func semitones(to: Note) -> Int {
-        return 0
+
+    /// Nearest note to `frequency`, or nil if the input is not a usable pitch.
+    static func closestTo(frequency: Double, a4: Double = Note.referenceA4) -> Note? {
+        guard frequency.isFinite, frequency > 0, a4.isFinite, a4 > 0 else { return nil }
+        let midi = (69 + 12 * log2(frequency / a4)).rounded()
+        guard midi.isFinite, Note.validRange.contains(Int(midi)) else { return nil }
+        return Note(midi: Int(midi))
     }
-    
-    static func == (lhs: Note, rhs: Note) -> Bool {
-        return lhs.letter == rhs.letter &&
-        lhs.accidental == rhs.accidental &&
-        lhs.octave == rhs.octave
+
+    func shifted(by semitones: Int) -> Note {
+        Note(midi: midi + semitones)
     }
+
+    func semitones(to other: Note) -> Int {
+        other.midi - midi
+    }
+
+    static func < (lhs: Note, rhs: Note) -> Bool { lhs.midi < rhs.midi }
 }
 
+/// Cents between two frequencies: positive when `frequency` is sharp of `reference`.
+func cents(_ frequency: Double, relativeTo reference: Double) -> Double {
+    1200.0 * log2(frequency / reference)
+}

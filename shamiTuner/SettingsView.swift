@@ -9,35 +9,79 @@ import SwiftUI
 import StoreKit
 
 struct SettingsView: View {
-    @StateObject private var prefsManager = UserPreferencesManager.manager
+    @Bindable private var prefsManager = UserPreferencesManager.manager
     @State private var showTips = false
     @State private var showThanks = false
-    @EnvironmentObject private var store: TipsStore
-    
-    var tuningOptions = ["niagari", "honchoushi", "sansagari"]
-    var japaneseTuningOptions = ["二上り", "本調子", "三上り"]
-    
+    @State private var showCustomTunings = false
+    @Environment(TipsStore.self) private var store
+
+    private enum TuningChoice: Hashable {
+        case preset(TuningName)
+        case custom(UUID)
+        case editCustom
+    }
+
+    /// Presets and saved custom tunings select a tuning; "Custom tunings" opens the list instead.
+    private var tuningSelection: Binding<TuningChoice> {
+        Binding {
+            if let custom = prefsManager.selectedCustomTuning { return .custom(custom.id) }
+            return .preset(prefsManager.selectedTuning)
+        } set: { choice in
+            switch choice {
+            case .preset(let tuning): prefsManager.selectPreset(tuning)
+            case .custom(let id): prefsManager.selectCustomTuning(id: id)
+            case .editCustom: showCustomTunings = true
+            }
+        }
+    }
+
     var body: some View {
-        NavigationView {
+        @Bindable var store = store
+        NavigationStack {
             Form {
                 Section(header: Spacer()) {
-                    HStack{
-                        Picker(selection: $prefsManager.selectedTuningIndex, label: Text("Tuning")) {
-                            ForEach(0 ..< 3) {
-                                Text(prefsManager.showJapaneseNames ? self.japaneseTuningOptions[$0] : self.tuningOptions[$0])
+                    Picker("Tuning", selection: tuningSelection) {
+                        ForEach(TuningName.allCases, id: \.rawValue) { tuning in
+                            Text(tuning.displayName)
+                                .tag(TuningChoice.preset(tuning))
+                        }
+                        if !prefsManager.customTunings.isEmpty {
+                            Section {
+                                ForEach(prefsManager.customTunings) { tuning in
+                                    Text(tuning.displayName).tag(TuningChoice.custom(tuning.id))
+                                }
                             }
                         }
-                    }
-                    HStack{
-                        Toggle(isOn: $prefsManager.showJapaneseNames) {
-                            Text("Japanese names")
+                        Section {
+                            Text("Custom tunings…")
+                                .tag(TuningChoice.editCustom)
                         }
                     }
                 }
+                Section {
+                    Picker("Key", selection: $prefsManager.selectedBaseNoteIndex) {
+                        ForEach(0..<ShamisenKey.count, id: \.self) { index in
+                            Text(ShamisenKey.pickerName(forIndex: index))
+                                .tag(index)
+                        }
+                    }
+                    .disabled(prefsManager.isCustomTuningSelected)
+                    Stepper(value: $prefsManager.tuningBaseFrequency,
+                            in: UserPreferencesManager.referenceRange, step: 1) {
+                        Text("A4 = \(Int(prefsManager.tuningBaseFrequency)) Hz")
+                            .monospacedDigit()
+                    }
+                } header: {
+                    Text("Pitch")
+                } footer: {
+                    Text(prefsManager.isCustomTuningSelected
+                         ? "The custom tuning sets its own notes, so the key does not apply."
+                         : "The key sets the pitch of ichi no ito.")
+                }
                 Section{
                     HStack{
-                        NavigationLink(destination: AboutView()) {
-                            Text("About")
+                        NavigationLink("About") {
+                            AboutView()
                         }
                     }
                 }
@@ -51,6 +95,8 @@ struct SettingsView: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .paperBackground()
             .navigationTitle("Settings")
             .overlay {
                 
@@ -68,30 +114,26 @@ struct SettingsView: View {
             }
             .animation(.spring(), value: showTips)
             .animation(.spring(), value: showThanks)
-            .onChange(of: store.action) { action in
-                
-                if action == .successful {
-                    
-                    showTips = false
-                    
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                        
-                        showThanks.toggle()
-                        
-                    }
-                    
-                    store.reset()
+            .onChange(of: store.action) { _, action in
+                guard action == .successful else { return }
+                showTips = false
+                store.reset()
+                Task {
+                    try? await Task.sleep(for: .seconds(0.5))
+                    showThanks.toggle()
                 }
-                
             }
             .alert(isPresented: $store.hasError, error: store.error) { }
+            .sheet(isPresented: $showCustomTunings) {
+                CustomTuningsView()
+            }
         }
     }
 }
 
 #Preview {
     SettingsView()
-        .environmentObject(TipsStore())
+        .environment(TipsStore())
 }
 
 private extension SettingsView {
@@ -129,13 +171,13 @@ private extension SettingsView {
             
         }
         .padding(16)
-        .background(Color("card-background"), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .cardBackground()
         .padding(8)
         .overlay(alignment: .top) {
-            Image("icon-60x60")
+            Image("AppIcon-60")
                 .resizable()
-                .cornerRadius(15)
                 .frame(width: 60, height: 60)
+                .clipShape(.rect(cornerRadius: 15))
                 .offset(y: -25)
         }
     }
@@ -159,7 +201,7 @@ private extension SettingsView {
                 }
             }
             .tint(.blue)
-            .buttonStyle(.bordered)
+            .modernButtonStyle()
             .font(.callout.bold())
         }
         .padding(16)
@@ -168,42 +210,3 @@ private extension SettingsView {
         
     }
 }
-
-struct ProductsListView: View {
-    
-    @EnvironmentObject private var store: TipsStore
-    
-    var body: some View {
-        
-        ForEach(store.items) { item in
-            ProductView(item: item)
-        }
-    }
-}
-
-struct ProductView: View {
-    
-    let item: Product
-    var body: some View {
-        HStack {
-            
-            VStack(alignment: .leading,
-                   spacing: 3) {
-                Text(item.displayName)
-                    .font(.system(.title3, design: .rounded).bold())
-                Text(item.description)
-                    .font(.system(.callout, design: .rounded).weight(.regular))
-            }
-            
-            Spacer()
-            
-            Button(item.displayPrice) {
-                // TODO: Handle purchase
-            }
-            .tint(.blue)
-            .buttonStyle(.bordered)
-            .font(.callout.bold())
-        }
-    }
-}
-

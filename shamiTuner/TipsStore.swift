@@ -6,26 +6,13 @@
 //
 
 import Foundation
+import Observation
 import StoreKit
 
 typealias PurchaseResult = Product.PurchaseResult
 typealias TransactionLister = Task<Void, Error>
 
 enum TipsError: LocalizedError {
-    case failedVerification
-    case system(Error)
-    
-    var errorDescription: String? {
-        switch self {
-        case .failedVerification:
-            return "User transaction verification failed"
-        case .system(let err):
-            return err.localizedDescription
-        }
-    }
-}
-
-enum StoreError: LocalizedError {
     case failedVerification
     case system(Error)
     
@@ -56,11 +43,11 @@ enum TipsAction: Equatable {
     }
 }
 
-@MainActor
-class TipsStore: ObservableObject {
+@Observable
+final class TipsStore {
     
-    @Published private(set) var items = [Product]()
-    @Published private(set) var action: TipsAction? {
+    private(set) var items = [Product]()
+    private(set) var action: TipsAction? {
         didSet {
             switch action {
             case .failed:
@@ -70,9 +57,9 @@ class TipsStore: ObservableObject {
             }
         }
     }
-    @Published var hasError = false
+    var hasError = false
     
-    private var transactionListener: TransactionLister?
+    @ObservationIgnored private var transactionListener: TransactionLister?
     
     var error: TipsError? {
         switch action {
@@ -92,10 +79,6 @@ class TipsStore: ObservableObject {
         }
     }
     
-    deinit {
-        transactionListener?.cancel()
-    }
-
     func purchase(_ item: Product) async {
         
         do {

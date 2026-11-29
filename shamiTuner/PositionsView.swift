@@ -1,37 +1,23 @@
 //
-//  ContentView.swift
+//  PositionsView.swift
 //  shamiTuner
 //
 //  Created by Chris Stoffel on 3/9/24.
 //
 
 import SwiftUI
-import StoreKit
 
-struct PositionsView: View, TunerDelegate {
-    let stringNames = ["ichi no ito", "ni no ito", "san no ito"]
-    let japanseStringNames = ["一の糸", "二の糸", "三の糸"]
-    let maxDiff = 60.0
-    
-    @Environment(\.scenePhase) var scenePhase
-    
+struct PositionsView: View {
     @State private var positionIndex = 0
-    @State private var percentFromPerfect: Double = -1.0
-    @State private var centsOff: Double = -80
-    @State private var lastCents = 0.0
+    @State private var meter = TuningMeter.silent
     @State private var showTips = true
 
-    private var tuner: Tuner = Tuner()
-    var fingerPositions: [FingerPosition]!
-    
-    @StateObject private var prefsManager = UserPreferencesManager.manager
-    
-    init() {
-        let path = Bundle.main.path(forResource: "finger_position_data", ofType: "json")!
-        let url = URL(fileURLWithPath: path)
-        let json = try? Data(contentsOf: url)
-        let positions = try? JSONDecoder().decode([FingerPosition].self, from: json!)
-        fingerPositions = positions!
+    private let tuner = Tuner.shared
+    private let fingerPositions = FingerPosition.all
+
+    /// Target for the current position, transposed to the current pitch of ichi no ito.
+    private var targetNote: Note {
+        fingerPositions[positionIndex].note(base: Tuning.currentBaseNote)
     }
         
     var body: some View {
@@ -41,14 +27,16 @@ struct PositionsView: View, TunerDelegate {
                     .renderingMode(.template)
                     .resizable()
                     .aspectRatio(contentMode: .fit)
-                    .padding(40)
-                    .foregroundStyle(Color.primary)
+                    .padding(.horizontal, 60)
+                    .padding(.top, 8)
+                    .foregroundStyle(Color.ink)
                 Spacer()
-                Text("Position Name: \"\(fingerPositions[positionIndex].position)\" \nNote: \(fingerPositions[positionIndex].noteString)\(fingerPositions[positionIndex].accidental ?? "")")
-                    .font(.custom("Galvji", size: 30))
+                Text("Position Name: \"\(fingerPositions[positionIndex].position)\" \nNote: \(targetNote.description)")
+                    .font(.system(size: 28, design: .serif))
+                    .foregroundStyle(Color.ink)
                     .padding(20)
                     .multilineTextAlignment(.center)
-                TunerView(noteName: "", percentFromPerfect: $percentFromPerfect, centsOff: $centsOff)
+                TunerView(noteName: "", meter: meter, status: tuner.status)
                 Spacer()
                 Button {
                     if  positionIndex + 1 >= fingerPositions.count {
@@ -58,23 +46,24 @@ struct PositionsView: View, TunerDelegate {
                     }
                 } label: {
                     Text(positionIndex + 1 >= fingerPositions.count ? "start over" : "next")
-                        .font(.custom("Galvji", size: 20))
-                        .padding(20)
+                        .font(.system(size: 20, weight: .medium))
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 4)
                 }
+                .modernButtonStyle(prominent: true)
+                .tint(.ink)
+                .padding(20)
                 Spacer()
             }
         }
-        .onChange(of: scenePhase) { oldPhase, newPhase in
-            switch newPhase {
-            case .active,.inactive:
-                startTuner()
-                break
-            case .background:
-                stopTuner()
-            @unknown default:
-                fatalError()
-            }
-        }.overlay {
+        .paperBackground()
+        .onChange(of: tuner.reading) { _, reading in
+            tunerUpdated(reading)
+        }
+        .onChange(of: positionIndex) { _, _ in
+            tunerUpdated(tuner.reading)
+        }
+        .overlay {
             if showTips {
                 Color.black.opacity(0.8)
                     .ignoresSafeArea()
@@ -90,39 +79,9 @@ struct PositionsView: View, TunerDelegate {
         .animation(.spring(), value: showTips)
     }
     
-    func startTuner() {
-        UIApplication.shared.isIdleTimerDisabled = true
-        tuner.delegate = self
-        tuner.start()
-    }
-    
-    func stopTuner() {
-        UIApplication.shared.isIdleTimerDisabled = false
-        tuner.delegate = nil
-        tuner.stop()
-    }
-    
-    func tunerUpdated(frequency: Double, note: Note, distance: Double, amplitude: Double) {
-        if frequency == 0 && amplitude == 0 {
-            centsOff = 80
-            percentFromPerfect = -1.0
-            return
-        }
-        
-        let note = fingerPositions[positionIndex].note
-        
-        let cents = 1200.0 * log2(note.frequency / frequency)
-        if abs(cents - lastCents) <= 3 {
-            return
-        }
-        lastCents = cents
-
-        centsOff = cents * -1
-        percentFromPerfect = clamp(centsOff / 60, minValue: -1.0, maxValue: 1.0)
-    }
-    
-    public func clamp<T>(_ value: T, minValue: T, maxValue: T) -> T where T : Comparable {
-        return min(max(value, minValue), maxValue)
+    func tunerUpdated(_ reading: TunerReading) {
+        // No octave folding here: positions an octave apart must not read as matches.
+        meter = TuningMeter(reading: reading, target: targetNote, foldOctaves: false)
     }
 }
 
@@ -167,18 +126,18 @@ and continue on, marking each position as indicated.
             
         }
         .padding(16)
-        .background(Color("card-background"), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .cardBackground()
         .padding(8)
         .overlay(alignment: .top) {
             Image("three_fingers")
                 .renderingMode(.template)
                 .resizable()
-                .cornerRadius(15)
                 .frame(width: 60, height: 60)
+                .clipShape(.rect(cornerRadius: 15))
                 .padding(6)
                 .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 .offset(y: -30)
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
         }
         
     }

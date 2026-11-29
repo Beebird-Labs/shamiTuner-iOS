@@ -17,15 +17,16 @@ struct AboutView: View {
                     .padding(.top, 10)
                     .padding(.bottom, 40)
                     .padding(.horizontal, 20)
-                    .foregroundColor(.primary)
+                    .foregroundStyle(Color.ink)
                 Text("© 2024 bee bird studio")
                     .padding(.bottom, 20)
-                NavigationLink(destination: AcknowledgementsView()) {
-                    Text("Acknowledgements")
+                NavigationLink("Acknowledgements") {
+                    AcknowledgementsView()
                 }
                 Spacer()
             }
-            Spacer()
+            .frame(maxWidth: .infinity)
+            .paperBackground()
     }
 }
 

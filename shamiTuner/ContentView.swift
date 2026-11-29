@@ -6,325 +6,324 @@
 //
 
 import SwiftUI
-import StoreKit
 
-struct CustomToggleStyle: ToggleStyle {
-    
-    var onColor: Color
-    var offColor: Color
-    var thumbColor: Color
-    
-    func makeBody(configuration: Self.Configuration) -> some View {
-        HStack {
-            configuration.label
-                .font(.body)
-            RoundedRectangle(cornerRadius: 16, style: .circular)
-                .fill(configuration.isOn ? onColor : offColor)
-                .frame(width: 50, height: 30)
-                .overlay(
-                    Circle()
-                        .fill(thumbColor)
-                        .padding(2)
-                        .offset(x: configuration.isOn ? 10 : -10)
-                )
-                .onTapGesture {
-                    withAnimation(.smooth(duration: 0.2)) {
-                        configuration.isOn.toggle()
-                    }
-                }
-        }
-    }
-}
-
-struct ContentView: View, TunerDelegate {
-    let stringNames = ["ichi no ito", "ni no ito", "san no ito"]
-    let japanseStringNames = ["一の糸", "二の糸", "三の糸"]
-    let maxDiff = 60.0
-    
-    @Environment(\.scenePhase) var scenePhase
-    
+struct ContentView: View {
     @State private var selectedStringIndex = 0
-    @State private var percentFromPerfect: Double = -1.0
-    @State private var centsOff: Double = -80
-    @State private var lastCents = 0.0
-    private var tuner: Tuner = Tuner()
+    @State private var meter = TuningMeter.silent
+    @State private var autoSelector = AutoStringSelector()
+    private let tuner = Tuner.shared
+    @Bindable private var prefsManager = UserPreferencesManager.manager
     
-    @StateObject private var prefsManager = UserPreferencesManager.manager
-    
-    
-    var stringName: String {
-        return prefsManager.showJapaneseNames ? "\(japanseStringNames[selectedStringIndex])" : "\(stringNames[selectedStringIndex])"
-    }
-    
-    var tuningName: TuningName {
-        return TuningName.init(rawValue: prefsManager.selectedTuningIndex)!
-    }
     
     func tuningNoteForString(string: Int) -> Note {
-        switch string {
-        case 1:
-            return Tuning.niNoItoNote(for: tuningName)
-        case 2:
-            return Tuning.sanNoItoNote(for: tuningName)
-        default:
-            return Tuning.ichiNoItoNote(for: tuningName)
-        }
+        Tuning.current[min(max(string, 0), 2)]
     }
     
     var body: some View {
+        VStack(spacing: 0) {
+            Image("logo")
+                .renderingMode(.template)
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .padding(.horizontal, 60)
+                .padding(.top, 8)
+                .foregroundStyle(Color.ink)
+            Spacer(minLength: 12)
+            StringSegmentedControl(titles: ShamisenString.japaneseNames,
+                                   subtitles: ShamisenString.romanizedNames,
+                                   selection: $selectedStringIndex)
+                .padding(.horizontal, 24)
+            saoView
+                .padding(.top, 20)
+                .padding(.horizontal, 16)
+            HStack {
+                Spacer()
+                Text("Automatic Mode")
+                    .foregroundStyle(Color.ink)
+                Toggle("Automatic Mode", isOn: $prefsManager.automaticModeOn)
+                    .labelsHidden()
+                    .tint(.ink)
+            }
+            .padding(.horizontal, 24)
+            .padding(.top, 12)
+            Spacer(minLength: 8)
+            TunerView(noteName: noteName,
+                      frequency: tuningNoteForString(string: selectedStringIndex).frequency,
+                      meter: meter,
+                      status: tuner.status)
+            Spacer(minLength: 24)
+        }
+        .paperBackground()
+        .onChange(of: tuner.reading) { _, reading in
+            tunerUpdated(reading)
+        }
+        .onChange(of: selectedStringIndex) { _, _ in
+            tunerUpdated(tuner.reading)
+        }
+        .onChange(of: prefsManager.automaticModeOn) { _, _ in
+            autoSelector.reset()
+        }
+    }
+    
+    private var saoView: some View {
         ZStack {
+            Image("sao")
+                .resizable()
+                .aspectRatio(contentMode: .fit)
             VStack {
-                Image("logo")
-                    .renderingMode(.template)
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .padding(40)
-                    .foregroundStyle(Color.primary)
-                Spacer()
-                Text(stringName)
-                    .font(.title3)
-                    .fontWeight(.semibold)
-                    .foregroundColor(Color.primary)
-                ZStack {
-                    Image("sao")
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                    VStack {
-                        ZStack {
-                            Image("ichi-no-ito")
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                            Color.black.frame(height: 40).opacity(0.01).gesture(
-                                TapGesture()
-                                    .onEnded { _ in
-                                        selectedStringIndex = 0
-                                    }
-                            )
-                        }
-                        Spacer()
-                        ZStack {
-                            Image("ni-no-ito")
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                            Color.black.frame(height: 40).opacity(0.01).gesture(
-                                TapGesture()
-                                    .onEnded { _ in
-                                        selectedStringIndex = 1
-                                    }
-                            )
-                        }
-                        Spacer()
-                        ZStack {
-                            Image("san-no-ito")
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                            Color.black.frame(height: 40).opacity(0.01).gesture(
-                                TapGesture()
-                                    .onEnded { _ in
-                                        selectedStringIndex = 2
-                                    }
-                            )
-                        }
+                ForEach(0..<3) { index in
+                    if index > 0 { Spacer() }
+                    ZStack {
+                        Image(["ichi-no-ito", "ni-no-ito", "san-no-ito"][index])
+                            .resizable()
+                            .aspectRatio(contentMode: .fit)
+                        Color.black.frame(height: 40).opacity(0.01)
+                            .onTapGesture {
+                                withAnimation(.snappy) { selectedStringIndex = index }
+                            }
                     }
-                    VStack {
-                        Color.black.frame(height: 6).opacity(selectedStringIndex == 0 ? 0.01 : 0.5)
-                            .padding(.vertical, 17)
-                        Spacer()
-                        Color.black.frame(height: 6).opacity(selectedStringIndex == 1 ? 0.01 : 0.5)
-                            .padding(.vertical, 17)
-                        Spacer()
-                        Color.black.frame(height: 6).opacity(selectedStringIndex == 2 ? 0.01 : 0.5)
-                            .padding(.vertical, 17)
-                    }
-                    
                 }
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxHeight: 160)
-                HStack() {
-                    Spacer()
-                    Text("Automatic Mode").foregroundStyle(Color.primary)
-                    Toggle("", isOn: $prefsManager.automaticModeOn)
-                        .labelsHidden()
-                        .padding(.trailing, 10)
+            }
+            VStack {
+                ForEach(0..<3) { index in
+                    if index > 0 { Spacer() }
+                    Color.black.frame(height: 6)
+                        .opacity(selectedStringIndex == index ? 0.01 : 0.5)
+                        .padding(.vertical, 17)
                 }
-                .frame(maxWidth: .infinity, alignment: .trailing)
-                Spacer()
-                TunerView(noteName: noteName, percentFromPerfect: $percentFromPerfect, centsOff: $centsOff)
-                Spacer()
             }
         }
-        .onChange(of: scenePhase) { oldPhase, newPhase in
-            switch newPhase {
-            case .active,.inactive:
-                startTuner()
-                break
-            case .background:
-                stopTuner()
-            @unknown default:
-                fatalError()
-            }
-        }
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxHeight: 160)
+        .clipShape(.rect(cornerRadius: 4))
+        .shadow(color: .black.opacity(0.15), radius: 6, y: 3)
     }
-    
-    func startTuner() {
-        UIApplication.shared.isIdleTimerDisabled = true
-        tuner.delegate = self
-        tuner.start()
-    }
-    
-    func stopTuner() {
-        UIApplication.shared.isIdleTimerDisabled = false
-        tuner.delegate = nil
-        tuner.stop()
-    }
-    
-    func tunerUpdated(frequency: Double, note: Note, distance: Double, amplitude: Double) {
-        if frequency == 0 && amplitude == 0 {
-            centsOff = 80
-            percentFromPerfect = -1.0
-            return
-        }
-        let cents = 1200.0 * log2(tuningNoteForString(string: selectedStringIndex).frequency / frequency)
-        if abs(cents - lastCents) <= 3 {
-            return
-        }
-        lastCents = cents
 
-        if prefsManager.automaticModeOn {
-            setPitchForAutomaticMode(frequency: note.frequency + distance)
+    func tunerUpdated(_ reading: TunerReading) {
+        guard !reading.isSilence else {
+            meter = .silent
+            autoSelector.reset()
+            return
         }
-        
-        
-        centsOff = cents * -1
-        percentFromPerfect = clamp(centsOff / 60, minValue: -1.0, maxValue: 1.0)
-    }
-    
-    func setPitchForAutomaticMode(frequency: Double) {
-        selectedStringIndex = 2
-        if frequency < tuningNoteForString(string: 0).frequency { // ichi no ito
-            selectedStringIndex = 0
-            return
-        } else if frequency > tuningNoteForString(string: 2).frequency { // ichi no ito
-            selectedStringIndex = 2
-            return
-        } else {
-            let ichiDiff = abs(frequency - tuningNoteForString(string: 0).frequency)
-            let niDiff = abs(frequency - tuningNoteForString(string: 1).frequency)
-            let sanDiff = abs(frequency - tuningNoteForString(string: 2).frequency)
-            if (ichiDiff < niDiff && ichiDiff < sanDiff) {
-                selectedStringIndex = 0
-            } else if (niDiff < ichiDiff && niDiff < sanDiff) {
-                selectedStringIndex = 1
-            } else {
-                selectedStringIndex = 2
+        // Pick the string first so the meter is measured against the right target.
+        if prefsManager.automaticModeOn {
+            let targets = Tuning.current.map(\.frequency)
+            if let index = autoSelector.update(frequency: reading.frequency,
+                                               targets: targets,
+                                               current: selectedStringIndex) {
+                withAnimation(.snappy) { selectedStringIndex = index }
             }
         }
+        meter = TuningMeter(reading: reading, target: tuningNoteForString(string: selectedStringIndex))
     }
-    
-    public func clamp<T>(_ value: T, minValue: T, maxValue: T) -> T where T : Comparable {
-        return min(max(value, minValue), maxValue)
-    }
-    
+
     var noteName: String {
-        let tuningIndex = UserPreferencesManager.manager.selectedTuningIndex
-        let tuningName = TuningName.init(rawValue: tuningIndex)!
-        switch selectedStringIndex {
-        case 0:
-            let note = Tuning.ichiNoItoNote(for: tuningName)
-            return note.description
-        case 1:
-            let note = Tuning.niNoItoNote(for: tuningName)
-            return note.description
-        case 2:
-            let note = Tuning.sanNoItoNote(for: tuningName)
-            return note.description
-        default:
-            return "0"
-        }
+        tuningNoteForString(string: selectedStringIndex).description
     }
-    
 }
 
 struct TunerView : View {
     var noteName: String
-    @Binding var percentFromPerfect: Double
-    @Binding var centsOff: Double
-    
+    var frequency: Double? = nil
+    var meter: TuningMeter
+    var status: Tuner.Status = .listening
+
     var body: some View {
-        VStack {
-            Text(noteName).font(.custom("Galvji", size: 60))
-            ZStack {
-                HStack {
-                    Spacer()
-                    Rectangle()
-                        .fill(.primary)
-                        .frame(width: 3, height: 80)
-                    Spacer()
-                    Rectangle()
-                        .fill(.primary)
-                        .frame(width: 3, height: 80)
-                    Spacer()
-                    Rectangle()
-                        .fill(.primary)
-                        .frame(width: 3, height: 80)
-                    Spacer()
-                    Rectangle()
-                        .fill(.primary)
-                        .frame(width: 3, height: 80)
-                    Spacer()
-                    Rectangle()
-                        .fill(.primary)
-                        .frame(width: 3, height: 80)
-                    Spacer()
-                    Rectangle()
-                        .fill(.primary)
-                        .frame(width: 3, height: 100)
-                    Spacer()
-                    Rectangle()
-                        .fill(.primary)
-                        .frame(width: 3, height: 80)
-                    Spacer()
-                    Rectangle()
-                        .fill(.primary)
-                        .frame(width: 3, height: 80)
-                    Spacer()
-                    Rectangle()
-                        .fill(.primary)
-                        .frame(width: 3, height: 80)
-                    Spacer()
-                    Rectangle()
-                        .fill(.primary)
-                        .frame(width: 3, height: 80)
-                    Spacer()
-                    Rectangle()
-                        .fill(.primary)
-                        .frame(width: 3, height: 80)
-                    Spacer()
-                }
-                GeometryReader { geometry in
-                    let isPerfect = abs(centsOff) < 3
-                    let half = (geometry.size.width / 2.0) - 15
-                    let offset = half * percentFromPerfect
-                    let leftOffset = isPerfect ? half : max(half + offset - 3, 0)
-                    let rightOffset = isPerfect ? half : max(half - offset - 3, 0)
-                    let indicatorColor: Color = abs(centsOff) < 3 ? Color.green :
-                    abs(percentFromPerfect) < 0.5 ? Color.yellow : Color.red
-                    HStack {
-                        Rectangle()
-                            .fill(.clear)
-                            .frame(width: max(leftOffset, 0), height: 100)
-                        Rectangle()
-                            .fill(indicatorColor)
-                            .frame(width: isPerfect ? 12 : 6, height: 100)
-                            .cornerRadius(isPerfect ? 6 : 3)
-                        Rectangle()
-                            .fill(.clear)
-                            .frame(width: max(rightOffset, 0), height: 100)
-                    }
-                    .frame(width: geometry.size.width)
-                }
-            }.frame(maxHeight: 100)
+        VStack(spacing: 4) {
+            if !noteName.isEmpty {
+                Text(noteName)
+                    .font(.system(size: 96, weight: .regular, design: .serif))
+                    .foregroundStyle(Color.ink)
+                    .contentTransition(.numericText())
+            }
+            if let frequency {
+                Text(String(format: "%.2f Hz", frequency))
+                    .font(.title3)
+                    .monospacedDigit()
+                    .foregroundStyle(Color.ink)
+            }
+            hint
+                .font(.callout)
+                .foregroundStyle(Color.ink.opacity(0.75))
+                .frame(minHeight: 22)
+            ArcMeter(percent: meter.percent, isInTune: meter.isInTune)
+                .frame(height: 170)
+                .padding(.horizontal, 16)
+                .padding(.top, 8)
         }
+    }
+
+    /// One line under the note: mic problems, or the heard note when it is beyond the meter's range.
+    @ViewBuilder private var hint: some View {
+        switch status {
+        case .permissionDenied:
+            Text("Microphone access is off. Turn it on in Settings.")
+        case .unavailable(let message):
+            Text(message)
+        case .idle, .listening:
+            if meter.isFarOff, let cents = meter.cents, let heard = meter.heardNote {
+                Label("Hearing \(heard.nameWithOctave): tune \(cents < 0 ? "up" : "down")",
+                      systemImage: cents < 0 ? "arrow.up" : "arrow.down")
+            } else {
+                Text(" ")
+            }
+        }
+    }
+}
+
+/// Segmented picker for the three strings: outlined in ink, with the selection filled in ink.
+struct StringSegmentedControl: View {
+    let titles: [String]
+    var subtitles: [String] = []
+    @Binding var selection: Int
+    @Namespace private var namespace
+
+    private let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(titles.indices, id: \.self) { index in
+                if index > 0 {
+                    Rectangle()
+                        .fill(Color.ink.opacity(0.6))
+                        .frame(width: 1, height: 28)
+                        .opacity(selection == index || selection == index - 1 ? 0 : 1)
+                }
+                Button {
+                    withAnimation(.snappy(duration: 0.25)) { selection = index }
+                } label: {
+                    VStack(spacing: 1) {
+                        Text(titles[index])
+                            .font(.system(size: 17, weight: .medium))
+                        if subtitles.indices.contains(index) {
+                            Text(subtitles[index])
+                                .font(.system(size: 12))
+                                .opacity(0.8)
+                        }
+                    }
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .foregroundStyle(selection == index ? Color.paper : Color.ink)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, subtitles.isEmpty ? 12 : 8)
+                        .background {
+                            if selection == index {
+                                shape
+                                    .fill(Color.ink)
+                                    .matchedGeometryEffect(id: "selection", in: namespace)
+                            }
+                        }
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(selection == index ? .isSelected : [])
+            }
+        }
+        .overlay(shape.stroke(Color.ink, lineWidth: 1.5))
+    }
+}
+
+/// Arc-shaped cents meter: radial ticks over a thin arc, flat on the left, sharp on the right.
+struct ArcMeter: View {
+    /// -1 (flat) ... 1 (sharp)
+    var percent: Double
+    var isInTune: Bool
+
+    private let maxAngle = 48.0          // degrees either side of vertical
+    private let ticksPerSide = 6
+    private let tickLength: CGFloat = 38
+    private let arcGap: CGFloat = 14
+
+    var body: some View {
+        GeometryReader { geo in
+            let g = geometry(in: geo.size)
+            let needleColor: Color = isInTune ? .matcha : .ink
+            ZStack {
+                Canvas { context, _ in
+                    for i in -ticksPerSide...ticksPerSide where i != 0 {
+                        let angle = Double(i) / Double(ticksPerSide) * maxAngle
+                        var tick = Path()
+                        tick.move(to: point(g.center, g.radius, angle))
+                        tick.addLine(to: point(g.center, g.radius - tickLength, angle))
+                        context.stroke(tick, with: .color(.ink),
+                                       style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+                    }
+                    var arc = Path()
+                    arc.addArc(center: g.center, radius: g.arcRadius,
+                               startAngle: .degrees(-90 - maxAngle - 2),
+                               endAngle: .degrees(-90 + maxAngle + 2), clockwise: false)
+                    context.stroke(arc, with: .color(.ink), lineWidth: 1.5)
+                }
+
+                // Fixed center "in tune" marker
+                NeedleShape(angle: 0, center: g.center,
+                            outerRadius: g.radius + 14, innerRadius: g.arcRadius - 12)
+                    .stroke(needleColor, style: StrokeStyle(lineWidth: isInTune ? 6 : 4.5, lineCap: .round))
+                    .shadow(color: needleColor.opacity(isInTune ? 0.6 : 0.3), radius: isInTune ? 14 : 8)
+                // Moving needle
+                NeedleShape(angle: needleAngle, center: g.center,
+                            outerRadius: g.radius, innerRadius: g.arcRadius - 60)
+                    .stroke(needleColor, style: StrokeStyle(lineWidth: 2, lineCap: .round))
+
+                Text("♭")
+                    .position(point(g.center, g.arcRadius - 4, -maxAngle - 6))
+                Text("♯")
+                    .position(point(g.center, g.arcRadius - 4, maxAngle + 6))
+            }
+            .font(.system(size: 34, weight: .regular, design: .serif))
+            .foregroundStyle(Color.ink)
+            .animation(.interpolatingSpring(stiffness: 120, damping: 16), value: percent)
+            .animation(.easeInOut(duration: 0.2), value: isInTune)
+        }
+        .accessibilityElement()
+        .accessibilityLabel("Tuning meter")
+        .accessibilityValue(isInTune ? "In tune" : percent < 0 ? "Flat" : "Sharp")
+    }
+
+    private var needleAngle: Double {
+        min(max(percent, -1), 1) * maxAngle
+    }
+
+    private struct MeterGeometry {
+        var center: CGPoint
+        var radius: CGFloat
+        var arcRadius: CGFloat
+    }
+
+    private func geometry(in size: CGSize) -> MeterGeometry {
+        let halfSpan = size.width / 2 - 24
+        let radius = halfSpan / sin(maxAngle * .pi / 180)
+        let top: CGFloat = 16
+        return MeterGeometry(center: CGPoint(x: size.width / 2, y: top + radius),
+                             radius: radius,
+                             arcRadius: radius - tickLength - arcGap)
+    }
+
+    /// Point at `radius` from `center`, `angle` degrees clockwise from straight up.
+    private func point(_ center: CGPoint, _ radius: CGFloat, _ angle: Double) -> CGPoint {
+        let rad = angle * .pi / 180
+        return CGPoint(x: center.x + radius * sin(rad), y: center.y - radius * cos(rad))
+    }
+}
+
+/// A radial line segment that animates by angle.
+nonisolated struct NeedleShape: Shape {
+    var angle: Double
+    var center: CGPoint
+    var outerRadius: CGFloat
+    var innerRadius: CGFloat
+
+    var animatableData: Double {
+        get { angle }
+        set { angle = newValue }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        let rad = angle * .pi / 180
+        var path = Path()
+        path.move(to: CGPoint(x: center.x + outerRadius * sin(rad), y: center.y - outerRadius * cos(rad)))
+        path.addLine(to: CGPoint(x: center.x + innerRadius * sin(rad), y: center.y - innerRadius * cos(rad)))
+        return path
     }
 }
 
