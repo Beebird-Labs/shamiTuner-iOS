@@ -7,34 +7,6 @@
 
 import SwiftUI
 
-struct CustomToggleStyle: ToggleStyle {
-    
-    var onColor: Color
-    var offColor: Color
-    var thumbColor: Color
-    
-    func makeBody(configuration: Self.Configuration) -> some View {
-        HStack {
-            configuration.label
-                .font(.body)
-            RoundedRectangle(cornerRadius: 16, style: .circular)
-                .fill(configuration.isOn ? onColor : offColor)
-                .frame(width: 50, height: 30)
-                .overlay(
-                    Circle()
-                        .fill(thumbColor)
-                        .padding(2)
-                        .offset(x: configuration.isOn ? 10 : -10)
-                )
-                .onTapGesture {
-                    withAnimation(.smooth(duration: 0.2)) {
-                        configuration.isOn.toggle()
-                    }
-                }
-        }
-    }
-}
-
 struct ContentView: View {
     @State private var selectedStringIndex = 0
     @State private var meter = TuningMeter.silent

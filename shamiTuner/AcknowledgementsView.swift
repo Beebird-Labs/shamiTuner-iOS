@@ -22,16 +22,6 @@ struct AcknowledgementsView: View {
             Text("Startup screen image and icon created by Alessandro Zecca.")
                 .padding(.bottom, 20)
             
-            HStack{
-                Text("AudioKit")
-                    .font(.title2)
-                    .bold()
-                    .padding(.bottom, 5)
-                Spacer()
-            }
-            Text("shamiTuner uses AudioKit for audio processing")
-                .padding(.bottom, 20)
-            
             Spacer()
         }
         .padding()
