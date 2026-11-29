@@ -9,16 +9,17 @@ import SwiftUI
 import StoreKit
 
 struct SettingsView: View {
-    @StateObject private var prefsManager = UserPreferencesManager.manager
+    @Bindable private var prefsManager = UserPreferencesManager.manager
     @State private var showTips = false
     @State private var showThanks = false
-    @EnvironmentObject private var store: TipsStore
+    @Environment(TipsStore.self) private var store
     
     var tuningOptions = ["niagari", "honchoushi", "sansagari"]
     var japaneseTuningOptions = ["二上り", "本調子", "三上り"]
     
     var body: some View {
-        NavigationView {
+        @Bindable var store = store
+        NavigationStack {
             Form {
                 Section(header: Spacer()) {
                     HStack{
@@ -36,8 +37,8 @@ struct SettingsView: View {
                 }
                 Section{
                     HStack{
-                        NavigationLink(destination: AboutView()) {
-                            Text("About")
+                        NavigationLink("About") {
+                            AboutView()
                         }
                     }
                 }
@@ -68,21 +69,14 @@ struct SettingsView: View {
             }
             .animation(.spring(), value: showTips)
             .animation(.spring(), value: showThanks)
-            .onChange(of: store.action) { action in
-                
-                if action == .successful {
-                    
-                    showTips = false
-                    
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                        
-                        showThanks.toggle()
-                        
-                    }
-                    
-                    store.reset()
+            .onChange(of: store.action) { _, action in
+                guard action == .successful else { return }
+                showTips = false
+                store.reset()
+                Task {
+                    try? await Task.sleep(for: .seconds(0.5))
+                    showThanks.toggle()
                 }
-                
             }
             .alert(isPresented: $store.hasError, error: store.error) { }
         }
@@ -91,7 +85,7 @@ struct SettingsView: View {
 
 #Preview {
     SettingsView()
-        .environmentObject(TipsStore())
+        .environment(TipsStore())
 }
 
 private extension SettingsView {
@@ -129,13 +123,13 @@ private extension SettingsView {
             
         }
         .padding(16)
-        .background(Color("card-background"), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .cardBackground()
         .padding(8)
         .overlay(alignment: .top) {
-            Image("icon-60x60")
+            Image("AppIcon-60")
                 .resizable()
-                .cornerRadius(15)
                 .frame(width: 60, height: 60)
+                .clipShape(.rect(cornerRadius: 15))
                 .offset(y: -25)
         }
     }
@@ -159,7 +153,7 @@ private extension SettingsView {
                 }
             }
             .tint(.blue)
-            .buttonStyle(.bordered)
+            .modernButtonStyle()
             .font(.callout.bold())
         }
         .padding(16)
@@ -171,7 +165,7 @@ private extension SettingsView {
 
 struct ProductsListView: View {
     
-    @EnvironmentObject private var store: TipsStore
+    @Environment(TipsStore.self) private var store
     
     var body: some View {
         

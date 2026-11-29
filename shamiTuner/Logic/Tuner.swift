@@ -4,108 +4,103 @@
  */
 
 import AudioKit
-import SoundpipeAudioKit
-import AudioToolbox
-import Foundation
 import AudioKitEX
-import Tonic
+import Foundation
+import Observation
+import SoundpipeAudioKit
 
-protocol TunerDelegate {
-    func tunerUpdated(frequency: Double, note: Note, distance: Double, amplitude: Double)
+/// A single pitch reading from the microphone.
+struct TunerReading: Equatable {
+    var frequency: Double
+    var amplitude: Double
+    var note: Note
+    var distance: Double
+
+    /// Published when no usable signal has been heard for a while.
+    static var silence: TunerReading {
+        TunerReading(frequency: 0, amplitude: 0,
+                     note: Note.from(letter: .C, accidental: .natural, octave: 3),
+                     distance: 1000)
+    }
+
+    var isSilence: Bool { frequency == 0 && amplitude == 0 }
 }
 
-struct TunerData {
-    var pitch: Float = 0.0
-    var amplitude: Float = 0.0
-    var frequency: Float = 0.0
-    var noteNameWithSharps = "-"
-    var noteNameWithFlats = "-"
-}
-
-class Tuner: NSObject {
+/// Listens to the microphone and publishes the detected pitch.
+/// One shared instance drives every screen; views observe `reading`.
+@Observable
+final class Tuner {
     static let shared = Tuner()
-    var delegate: TunerDelegate?
-    //
-    var engine: AudioEngine!
-    //
-    var tracker: PitchTap!
-    var lastUpdateTime = Date.distantPast
-    var timer: Timer?
-    
-    override init() {
-        #if targetEnvironment(simulator)
-        super.init()
-        return
-        #endif
 
-        engine = AudioEngine()
-        guard let input = engine.input else { fatalError() }
-        
+    private(set) var reading: TunerReading = .silence
+
+    @ObservationIgnored private var engine: AudioEngine?
+    @ObservationIgnored private var tracker: PitchTap?
+    @ObservationIgnored private var silenceTask: Task<Void, Never>?
+    @ObservationIgnored private var isRunning = false
+
+    private init() {
+        #if !targetEnvironment(simulator)
+        let engine = AudioEngine()
+        guard let input = engine.input else { return }
+
         let tappableNodeA = Fader(input)
         let tappableNodeB = Fader(tappableNodeA)
         let tappableNodeC = Fader(tappableNodeB)
-        let silence = Fader(tappableNodeC, gain: 0)
-        engine.output = silence
-        super.init()
-        
-        tracker = PitchTap(input) { pitch, amp in
-            DispatchQueue.main.async {
-                self.update(pitch[0], amp[0])
+        engine.output = Fader(tappableNodeC, gain: 0)
+
+        // PitchTap calls back on the audio thread, so hop to the main actor explicitly.
+        tracker = PitchTap(input) { @Sendable [weak self] pitch, amp in
+            let pitch = pitch[0], amp = amp[0]
+            Task { @MainActor in
+                self?.update(pitch, amp)
             }
         }
-        start()
+        self.engine = engine
+        #endif
     }
 
     func start() {
-        #if targetEnvironment(simulator)
-        return
-        #endif
-
+        guard !isRunning, let engine, let tracker else { return }
         do {
             try engine.start()
         } catch {
             print(error)
-        }
-        tracker.start()
-        resetTimer()
-    }
-    
-    func resetTimer() {
-        if timer != nil {
-            timer?.invalidate()
-            timer = nil
-        }
-        timer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: false)  { [weak self] timer in
-            self?.delegate?.tunerUpdated(frequency: 0, note: Note.from(letter: .C, accidental: .natural, octave: 3), distance: 1000,
-                                           amplitude: 0)
-        }
-    }
-    
-    func stop() {
-        tracker.stop()
-        engine.stop()
-        if timer != nil {
-            timer?.invalidate()
-            timer = nil
-        }
-    }
-    
-    func update(_ pitch: AUValue, _ amp: AUValue) {
-        // Reduces sensitivity to background noise to prevent random / fluctuating data.
-        guard amp > 0.1 else {
             return
         }
-        resetTimer()
-        
+        tracker.start()
+        isRunning = true
+        resetSilenceTimer()
+    }
+
+    func stop() {
+        guard isRunning else { return }
+        tracker?.stop()
+        engine?.stop()
+        silenceTask?.cancel()
+        silenceTask = nil
+        isRunning = false
+    }
+
+    private func resetSilenceTimer() {
+        silenceTask?.cancel()
+        silenceTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(1.5))
+            guard !Task.isCancelled else { return }
+            self?.reading = .silence
+        }
+    }
+
+    private func update(_ pitch: AUValue, _ amp: AUValue) {
+        // Reduces sensitivity to background noise to prevent random / fluctuating data.
+        guard isRunning, amp > 0.1 else { return }
+        resetSilenceTimer()
+
         let frequency = Double(pitch)
-        let amplitude = Double(amp)
-        
         let note = Note.closestTo(frequency: frequency)
-        let distance = frequency - note.frequency
-        
-        /* Call the delegate. */
-        self.delegate?.tunerUpdated(frequency: frequency, note: note, distance: distance,
-                                       amplitude: amplitude)
+        reading = TunerReading(frequency: frequency,
+                               amplitude: Double(amp),
+                               note: note,
+                               distance: frequency - note.frequency)
     }
 }
-

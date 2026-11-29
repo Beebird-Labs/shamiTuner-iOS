@@ -6,69 +6,52 @@
 //  Copyright © 2019 Chris Stoffel. All rights reserved.
 //
 
-import UIKit
+import Foundation
+import Observation
 
-class UserPreferencesManager: NSObject, ObservableObject {
+@Observable
+final class UserPreferencesManager {
     static let manager = UserPreferencesManager()
-    
-    override init() {
-        super.init()
-        selectedTuningIndex = UserDefaults.standard.integer(forKey: "selectedTuning")
-        showJapaneseNames = UserDefaults.standard.bool(forKey: "showJapaneseNames")
-        tuningBaseFrequency = UserDefaults.standard.double(forKey: "tuningBaseFrequency")
-        if tuningBaseFrequency == 0.0 {
-            tuningBaseFrequency = 440.0
+
+    @ObservationIgnored private let defaults = UserDefaults.standard
+
+    private init() {
+        selectedTuningIndex = defaults.integer(forKey: "selectedTuning")
+        showJapaneseNames = defaults.bool(forKey: "showJapaneseNames")
+        let storedFrequency = defaults.double(forKey: "tuningBaseFrequency")
+        tuningBaseFrequency = storedFrequency == 0 ? 440.0 : storedFrequency
+        selectedBaseNote = defaults.string(forKey: "selectedBaseNote") ?? "C3"
+        if let index = defaults.object(forKey: "selectedBaseNoteIndex") as? Int {
+            selectedBaseNoteIndex = index
         }
-        selectedBaseNote = UserDefaults.standard.string(forKey: "selectedBaseNote") ?? "C3"
-        if let indexObj = UserDefaults.standard.object(forKey: "selectedBaseNoteIndex") {
-            selectedBaseNoteIndex = indexObj as! Int
-        }
-        automaticModeOn = UserDefaults.standard.bool(forKey: "automaticModeOn")
+        automaticModeOn = defaults.bool(forKey: "automaticModeOn")
     }
-    
+
     var globalFrequencyOffset: Double {
-        return 440.0 - tuningBaseFrequency
-    }
-    
-    @Published var selectedTuningIndex: Int = 0 {
-        didSet {
-            UserDefaults.standard.set(selectedTuningIndex, forKey: "selectedTuning")
-            UserDefaults.standard.synchronize()
-        }
+        440.0 - tuningBaseFrequency
     }
 
-    @Published var showJapaneseNames: Bool = false {
-        didSet {
-            UserDefaults.standard.set(showJapaneseNames, forKey: "showJapaneseNames")
-            UserDefaults.standard.synchronize()
-        }
-    }
-    
-    @Published var tuningBaseFrequency: Double = 440 {
-        didSet {
-            UserDefaults.standard.set(tuningBaseFrequency, forKey: "tuningBaseFrequency")
-            UserDefaults.standard.synchronize()
-        }
+    var selectedTuningIndex: Int = 0 {
+        didSet { defaults.set(selectedTuningIndex, forKey: "selectedTuning") }
     }
 
-    @Published var selectedBaseNote: String = "C3" {
-        didSet {
-            UserDefaults.standard.set(selectedBaseNote, forKey: "selectedBaseNote")
-            UserDefaults.standard.synchronize()
-        }
+    var showJapaneseNames: Bool = false {
+        didSet { defaults.set(showJapaneseNames, forKey: "showJapaneseNames") }
     }
 
-    @Published var selectedBaseNoteIndex: Int = 3 {
-        didSet {
-            UserDefaults.standard.set(selectedBaseNoteIndex, forKey: "selectedBaseNoteIndex")
-            UserDefaults.standard.synchronize()
-        }
+    var tuningBaseFrequency: Double = 440 {
+        didSet { defaults.set(tuningBaseFrequency, forKey: "tuningBaseFrequency") }
     }
-    
-    @Published var automaticModeOn: Bool = false {
-        didSet {
-            UserDefaults.standard.set(automaticModeOn, forKey: "automaticModeOn")
-            UserDefaults.standard.synchronize()
-        }
+
+    var selectedBaseNote: String = "C3" {
+        didSet { defaults.set(selectedBaseNote, forKey: "selectedBaseNote") }
+    }
+
+    var selectedBaseNoteIndex: Int = 3 {
+        didSet { defaults.set(selectedBaseNoteIndex, forKey: "selectedBaseNoteIndex") }
+    }
+
+    var automaticModeOn: Bool = false {
+        didSet { defaults.set(automaticModeOn, forKey: "automaticModeOn") }
     }
 }

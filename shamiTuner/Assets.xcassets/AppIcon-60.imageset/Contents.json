@@ -5,11 +5,12 @@
       "scale" : "1x"
     },
     {
-      "filename" : "bar_right@2x.png",
+      "filename" : "AppIcon-60@2x.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
+      "filename" : "AppIcon-60@3x.png",
       "idiom" : "universal",
       "scale" : "3x"
     }

@@ -25,8 +25,7 @@ extension UIColor {
     }
     
     func interpolateRGBColorTo(end: UIColor, fraction: CGFloat) -> UIColor {
-        var f = max(0, fraction)
-        f = min(1, fraction)
+        let f = min(1, max(0, fraction))
         
         let c1 = self.getComponents()
         let c2 = end.getComponents()
@@ -41,9 +40,8 @@ extension UIColor {
     
     convenience init(hexString: String) {
         let hex = hexString.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)
-        var int = UInt32()
-        Scanner(string: hex).scanHexInt32(&int)
-        let a, r, g, b: UInt32
+        let int = UInt64(hex, radix: 16) ?? 0
+        let a, r, g, b: UInt64
         switch hex.count {
         case 3: // RGB (12-bit)
             (a, r, g, b) = (255, (int >> 8) * 17, (int >> 4 & 0xF) * 17, (int & 0xF) * 17)

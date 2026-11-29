@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import StoreKit
 
 struct CustomToggleStyle: ToggleStyle {
     
@@ -36,24 +35,21 @@ struct CustomToggleStyle: ToggleStyle {
     }
 }
 
-struct ContentView: View, TunerDelegate {
+struct ContentView: View {
     let stringNames = ["ichi no ito", "ni no ito", "san no ito"]
-    let japanseStringNames = ["一の糸", "二の糸", "三の糸"]
+    let japaneseStringNames = ["一の糸", "二の糸", "三の糸"]
     let maxDiff = 60.0
-    
-    @Environment(\.scenePhase) var scenePhase
     
     @State private var selectedStringIndex = 0
     @State private var percentFromPerfect: Double = -1.0
     @State private var centsOff: Double = -80
     @State private var lastCents = 0.0
-    private var tuner: Tuner = Tuner()
-    
-    @StateObject private var prefsManager = UserPreferencesManager.manager
+    private let tuner = Tuner.shared
+    @Bindable private var prefsManager = UserPreferencesManager.manager
     
     
     var stringName: String {
-        return prefsManager.showJapaneseNames ? "\(japanseStringNames[selectedStringIndex])" : "\(stringNames[selectedStringIndex])"
+        return prefsManager.showJapaneseNames ? "\(japaneseStringNames[selectedStringIndex])" : "\(stringNames[selectedStringIndex])"
     }
     
     var tuningName: TuningName {
@@ -84,7 +80,7 @@ struct ContentView: View, TunerDelegate {
                 Text(stringName)
                     .font(.title3)
                     .fontWeight(.semibold)
-                    .foregroundColor(Color.primary)
+                    .foregroundStyle(.primary)
                 ZStack {
                     Image("sao")
                         .resizable()
@@ -153,37 +149,18 @@ struct ContentView: View, TunerDelegate {
                 Spacer()
             }
         }
-        .onChange(of: scenePhase) { oldPhase, newPhase in
-            switch newPhase {
-            case .active,.inactive:
-                startTuner()
-                break
-            case .background:
-                stopTuner()
-            @unknown default:
-                fatalError()
-            }
+        .onChange(of: tuner.reading) { _, reading in
+            tunerUpdated(reading)
         }
     }
     
-    func startTuner() {
-        UIApplication.shared.isIdleTimerDisabled = true
-        tuner.delegate = self
-        tuner.start()
-    }
-    
-    func stopTuner() {
-        UIApplication.shared.isIdleTimerDisabled = false
-        tuner.delegate = nil
-        tuner.stop()
-    }
-    
-    func tunerUpdated(frequency: Double, note: Note, distance: Double, amplitude: Double) {
-        if frequency == 0 && amplitude == 0 {
+    func tunerUpdated(_ reading: TunerReading) {
+        if reading.isSilence {
             centsOff = 80
             percentFromPerfect = -1.0
             return
         }
+        let frequency = reading.frequency
         let cents = 1200.0 * log2(tuningNoteForString(string: selectedStringIndex).frequency / frequency)
         if abs(cents - lastCents) <= 3 {
             return
@@ -191,7 +168,7 @@ struct ContentView: View, TunerDelegate {
         lastCents = cents
 
         if prefsManager.automaticModeOn {
-            setPitchForAutomaticMode(frequency: note.frequency + distance)
+            setPitchForAutomaticMode(frequency: reading.note.frequency + reading.distance)
         }
         
         
@@ -226,8 +203,6 @@ struct ContentView: View, TunerDelegate {
     }
     
     var noteName: String {
-        let tuningIndex = UserPreferencesManager.manager.selectedTuningIndex
-        let tuningName = TuningName.init(rawValue: tuningIndex)!
         switch selectedStringIndex {
         case 0:
             let note = Tuning.ichiNoItoNote(for: tuningName)
@@ -316,7 +291,7 @@ struct TunerView : View {
                         Rectangle()
                             .fill(indicatorColor)
                             .frame(width: isPerfect ? 12 : 6, height: 100)
-                            .cornerRadius(isPerfect ? 6 : 3)
+                            .clipShape(.rect(cornerRadius: isPerfect ? 6 : 3))
                         Rectangle()
                             .fill(.clear)
                             .frame(width: max(rightOffset, 0), height: 100)

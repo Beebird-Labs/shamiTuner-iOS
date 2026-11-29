@@ -1,19 +1,14 @@
 //
-//  ContentView.swift
+//  PositionsView.swift
 //  shamiTuner
 //
 //  Created by Chris Stoffel on 3/9/24.
 //
 
 import SwiftUI
-import StoreKit
 
-struct PositionsView: View, TunerDelegate {
-    let stringNames = ["ichi no ito", "ni no ito", "san no ito"]
-    let japanseStringNames = ["一の糸", "二の糸", "三の糸"]
+struct PositionsView: View {
     let maxDiff = 60.0
-    
-    @Environment(\.scenePhase) var scenePhase
     
     @State private var positionIndex = 0
     @State private var percentFromPerfect: Double = -1.0
@@ -21,18 +16,8 @@ struct PositionsView: View, TunerDelegate {
     @State private var lastCents = 0.0
     @State private var showTips = true
 
-    private var tuner: Tuner = Tuner()
-    var fingerPositions: [FingerPosition]!
-    
-    @StateObject private var prefsManager = UserPreferencesManager.manager
-    
-    init() {
-        let path = Bundle.main.path(forResource: "finger_position_data", ofType: "json")!
-        let url = URL(fileURLWithPath: path)
-        let json = try? Data(contentsOf: url)
-        let positions = try? JSONDecoder().decode([FingerPosition].self, from: json!)
-        fingerPositions = positions!
-    }
+    private let tuner = Tuner.shared
+    private let fingerPositions = FingerPosition.all
         
     var body: some View {
         ZStack {
@@ -59,22 +44,18 @@ struct PositionsView: View, TunerDelegate {
                 } label: {
                     Text(positionIndex + 1 >= fingerPositions.count ? "start over" : "next")
                         .font(.custom("Galvji", size: 20))
-                        .padding(20)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 4)
                 }
+                .modernButtonStyle()
+                .padding(20)
                 Spacer()
             }
         }
-        .onChange(of: scenePhase) { oldPhase, newPhase in
-            switch newPhase {
-            case .active,.inactive:
-                startTuner()
-                break
-            case .background:
-                stopTuner()
-            @unknown default:
-                fatalError()
-            }
-        }.overlay {
+        .onChange(of: tuner.reading) { _, reading in
+            tunerUpdated(reading)
+        }
+        .overlay {
             if showTips {
                 Color.black.opacity(0.8)
                     .ignoresSafeArea()
@@ -90,20 +71,9 @@ struct PositionsView: View, TunerDelegate {
         .animation(.spring(), value: showTips)
     }
     
-    func startTuner() {
-        UIApplication.shared.isIdleTimerDisabled = true
-        tuner.delegate = self
-        tuner.start()
-    }
-    
-    func stopTuner() {
-        UIApplication.shared.isIdleTimerDisabled = false
-        tuner.delegate = nil
-        tuner.stop()
-    }
-    
-    func tunerUpdated(frequency: Double, note: Note, distance: Double, amplitude: Double) {
-        if frequency == 0 && amplitude == 0 {
+    func tunerUpdated(_ reading: TunerReading) {
+        let frequency = reading.frequency
+        if reading.isSilence {
             centsOff = 80
             percentFromPerfect = -1.0
             return
@@ -167,18 +137,18 @@ and continue on, marking each position as indicated.
             
         }
         .padding(16)
-        .background(Color("card-background"), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .cardBackground()
         .padding(8)
         .overlay(alignment: .top) {
             Image("three_fingers")
                 .renderingMode(.template)
                 .resizable()
-                .cornerRadius(15)
                 .frame(width: 60, height: 60)
+                .clipShape(.rect(cornerRadius: 15))
                 .padding(6)
                 .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 .offset(y: -30)
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
         }
         
     }

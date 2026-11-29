@@ -36,7 +36,7 @@ class Note : Equatable {
     static var baseFrequency = 440.0
     
     static var allNotes: [Note] {
-        if (_notes.isNotEmpty && _calculatedBaseFrequency == baseFrequency) {
+        if (!_notes.isEmpty && _calculatedBaseFrequency == baseFrequency) {
             return _notes
         }
         var notes = [Note]()
