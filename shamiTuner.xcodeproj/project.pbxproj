@@ -28,6 +28,23 @@
 		83E32FD82B9D09E300D29412 /* UserPreferencesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FCA2B9D087F00D29412 /* UserPreferencesManager.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		C0570B012F00000000000005 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83E32F872B9D082A00D29412 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 83E32F8E2B9D082A00D29412;
+			remoteInfo = shamiTuner;
+		};
+		C0570B022F00000000000005 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83E32F872B9D082A00D29412 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 83E32F8E2B9D082A00D29412;
+			remoteInfo = shamiTuner;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		835CFF952B9EC1B100A60A13 /* TipsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipsStore.swift; sourceTree = "<group>"; };
 		835CFF972B9EC20600A60A13 /* shamiTuner.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = shamiTuner.storekit; sourceTree = "<group>"; };
@@ -49,10 +66,31 @@
 		83E32FC12B9D087700D29412 /* Tuning.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Tuning.swift; sourceTree = "<group>"; };
 		83E32FCA2B9D087F00D29412 /* UserPreferencesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserPreferencesManager.swift; sourceTree = "<group>"; };
 		83E32FCC2B9D089400D29412 /* Tuner.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Tuner.swift; sourceTree = "<group>"; };
+		C0570B012F00000000000000 /* shamiTunerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = shamiTunerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C0570B022F00000000000000 /* shamiTunerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = shamiTunerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		C0570B012F00000000000009 /* shamiTunerTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = shamiTunerTests; sourceTree = "<group>"; };
+		C0570B022F00000000000009 /* shamiTunerUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = shamiTunerUITests; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		83E32F8C2B9D082A00D29412 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0570B012F00000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0570B022F00000000000002 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -66,6 +104,8 @@
 			isa = PBXGroup;
 			children = (
 				83E32F912B9D082A00D29412 /* shamiTuner */,
+				C0570B012F00000000000009 /* shamiTunerTests */,
+				C0570B022F00000000000009 /* shamiTunerUITests */,
 				83E32F902B9D082A00D29412 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -74,6 +114,8 @@
 			isa = PBXGroup;
 			children = (
 				83E32F8F2B9D082A00D29412 /* shamiTuner.app */,
+				C0570B012F00000000000000 /* shamiTunerTests.xctest */,
+				C0570B022F00000000000000 /* shamiTunerUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -164,6 +206,48 @@
 			productReference = 83E32F8F2B9D082A00D29412 /* shamiTuner.app */;
 			productType = "com.apple.product-type.application";
 		};
+		83E32F9E2B9D082A00D29412 /* shamiTunerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C0570B012F00000000000006 /* Build configuration list for PBXNativeTarget "shamiTunerTests" */;
+			buildPhases = (
+				C0570B012F00000000000001 /* Sources */,
+				C0570B012F00000000000002 /* Frameworks */,
+				C0570B012F00000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C0570B012F00000000000004 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C0570B012F00000000000009 /* shamiTunerTests */,
+			);
+			name = shamiTunerTests;
+			productName = shamiTunerTests;
+			productReference = C0570B012F00000000000000 /* shamiTunerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		83E32FA82B9D082A00D29412 /* shamiTunerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C0570B022F00000000000006 /* Build configuration list for PBXNativeTarget "shamiTunerUITests" */;
+			buildPhases = (
+				C0570B022F00000000000001 /* Sources */,
+				C0570B022F00000000000002 /* Frameworks */,
+				C0570B022F00000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C0570B022F00000000000004 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C0570B022F00000000000009 /* shamiTunerUITests */,
+			);
+			name = shamiTunerUITests;
+			productName = shamiTunerUITests;
+			productReference = C0570B022F00000000000000 /* shamiTunerUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -176,6 +260,14 @@
 				TargetAttributes = {
 					83E32F8E2B9D082A00D29412 = {
 						CreatedOnToolsVersion = 15.3;
+					};
+					83E32F9E2B9D082A00D29412 = {
+						CreatedOnToolsVersion = 15.3;
+						TestTargetID = 83E32F8E2B9D082A00D29412;
+					};
+					83E32FA82B9D082A00D29412 = {
+						CreatedOnToolsVersion = 15.3;
+						TestTargetID = 83E32F8E2B9D082A00D29412;
 					};
 				};
 			};
@@ -193,6 +285,8 @@
 			projectRoot = "";
 			targets = (
 				83E32F8E2B9D082A00D29412 /* shamiTuner */,
+				83E32F9E2B9D082A00D29412 /* shamiTunerTests */,
+				83E32FA82B9D082A00D29412 /* shamiTunerUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -206,6 +300,20 @@
 				83E32F972B9D082A00D29412 /* Assets.xcassets in Resources */,
 				835CFF982B9EC20600A60A13 /* shamiTuner.storekit in Resources */,
 				83E32FC32B9D087700D29412 /* finger_position_data.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0570B012F00000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0570B022F00000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -234,7 +342,34 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C0570B012F00000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0570B022F00000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C0570B012F00000000000004 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 83E32F8E2B9D082A00D29412 /* shamiTuner */;
+			targetProxy = C0570B012F00000000000005 /* PBXContainerItemProxy */;
+		};
+		C0570B022F00000000000004 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 83E32F8E2B9D082A00D29412 /* shamiTuner */;
+			targetProxy = C0570B022F00000000000005 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		83E32FB12B9D082A00D29412 /* Debug */ = {
@@ -426,6 +561,84 @@
 			};
 			name = Release;
 		};
+		C0570B012F00000000000007 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/shamiTuner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/shamiTuner";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LGVLMB428S;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cstoffel.shamituner.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C0570B012F00000000000008 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/shamiTuner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/shamiTuner";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LGVLMB428S;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cstoffel.shamituner.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C0570B022F00000000000007 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				TEST_TARGET_NAME = shamiTuner;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LGVLMB428S;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cstoffel.shamituner.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C0570B022F00000000000008 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				TEST_TARGET_NAME = shamiTuner;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LGVLMB428S;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.cstoffel.shamituner.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -443,6 +656,24 @@
 			buildConfigurations = (
 				83E32FB42B9D082A00D29412 /* Debug */,
 				83E32FB52B9D082A00D29412 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C0570B012F00000000000006 /* Build configuration list for PBXNativeTarget "shamiTunerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0570B012F00000000000007 /* Debug */,
+				C0570B012F00000000000008 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C0570B022F00000000000006 /* Build configuration list for PBXNativeTarget "shamiTunerUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0570B022F00000000000007 /* Debug */,
+				C0570B022F00000000000008 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
