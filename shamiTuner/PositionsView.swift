@@ -49,6 +49,7 @@ struct PositionsView: View {
                         .font(.system(size: 20, weight: .medium))
                         .padding(.horizontal, 12)
                         .padding(.vertical, 4)
+                        .foregroundStyle(Color.paper)
                 }
                 .modernButtonStyle(prominent: true)
                 .tint(.ink)
@@ -137,7 +138,7 @@ and continue on, marking each position as indicated.
                 .padding(6)
                 .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 .offset(y: -30)
-                .foregroundStyle(.white)
+                .foregroundStyle(Color(uiColor: .systemBackground))
         }
         
     }
