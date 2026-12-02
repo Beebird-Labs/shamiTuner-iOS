@@ -56,6 +56,7 @@ struct PositionsView: View {
                 .padding(20)
                 Spacer()
             }
+            .readableColumn()
         }
         .paperBackground()
         .onChange(of: tuner.reading) { _, reading in
@@ -128,6 +129,7 @@ and continue on, marking each position as indicated.
         .padding(16)
         .cardBackground()
         .padding(8)
+        .frame(maxWidth: 600)
         .overlay(alignment: .top) {
             Image("three_fingers")
                 .renderingMode(.template)

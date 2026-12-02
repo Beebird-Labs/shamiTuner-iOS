@@ -67,6 +67,12 @@ extension View {
     func cardBackground(cornerRadius: CGFloat = 10) -> some View {
         modifier(CardBackground(cornerRadius: cornerRadius))
     }
+
+    /// Keeps a screen's content to a phone-sized column, centered on iPad and in landscape.
+    func readableColumn(maxWidth: CGFloat = 560) -> some View {
+        frame(maxWidth: maxWidth)
+            .frame(maxWidth: .infinity)
+    }
 }
 
 #Preview {
