@@ -258,7 +258,7 @@ struct ArcMeter: View {
                 // Fixed center "in tune" marker
                 NeedleShape(angle: 0, center: g.center,
                             outerRadius: g.radius + 14, innerRadius: g.arcRadius - 12)
-                    .stroke(needleColor, style: StrokeStyle(lineWidth: isInTune ? 6 : 4.5, lineCap: .round))
+                    .stroke(needleColor, style: StrokeStyle(lineWidth: isInTune ? 11 : 4.5, lineCap: .round))
                     .shadow(color: needleColor.opacity(isInTune ? 0.6 : 0.3), radius: isInTune ? 14 : 8)
                 // Moving needle
                 NeedleShape(angle: needleAngle, center: g.center,

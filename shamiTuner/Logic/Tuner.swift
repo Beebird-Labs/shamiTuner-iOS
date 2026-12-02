@@ -218,6 +218,8 @@ nonisolated final class PitchPipeline: @unchecked Sendable {
     private var noiseFloor: Float = 0.001
     private let absoluteGate: Float = 0.0015
     private let gateRatio: Float = 4
+    /// The floor only adapts to buffers quieter than this multiple of it (steady background noise).
+    private let noiseRiseLimit: Float = 1.5
 
     // Onset (pluck attack) suppression
     private var previousBufferRMS: Float = 0
@@ -241,11 +243,15 @@ nonisolated final class PitchPipeline: @unchecked Sendable {
         vDSP_rmsqv(base, 1, &bufferRMS, vDSP_Length(samples.count))
         defer { previousBufferRMS = bufferRMS }
 
-        // Track the background level: fall quickly, rise slowly.
+        // Track the background level: fall quickly, rise slowly, and only toward levels close to the
+        // current floor. Letting a ringing string (or its fading tail) pull the floor up ratchets the
+        // gate higher with every pluck until it shuts out the instrument entirely.
         if bufferRMS < noiseFloor {
             noiseFloor = max(bufferRMS, 1e-5)
-        } else {
-            noiseFloor += (bufferRMS - noiseFloor) * 0.002
+        } else if bufferRMS < noiseFloor * noiseRiseLimit {
+            // ~2 s time constant regardless of the tap's buffer size.
+            let rate = min(1, Float(samples.count) / Float(sampleRate * 2))
+            noiseFloor += (bufferRMS - noiseFloor) * rate
         }
         let gate = max(absoluteGate, noiseFloor * gateRatio)
 
@@ -394,21 +400,13 @@ struct TuningMeter: Equatable {
 
     static let silent = TuningMeter(cents: nil, heardNote: nil)
 
-    /// - Parameter foldOctaves: treat a reading exactly an octave off as the target
-    ///   (the detector locked onto a harmonic or subharmonic).
-    init(reading: TunerReading, target: Note, foldOctaves: Bool = true) {
+    /// Measured against the exact target note: a reading an octave off is far off, not in tune.
+    init(reading: TunerReading, target: Note) {
         guard !reading.isSilence else {
             self = .silent
             return
         }
-        var value = shamiTuner.cents(reading.frequency, relativeTo: target.frequency)
-        if foldOctaves {
-            let octaves = (value / 1200).rounded()
-            if abs(octaves) == 1, abs(value - octaves * 1200) < 100 {
-                value -= octaves * 1200
-            }
-        }
-        cents = value
+        cents = shamiTuner.cents(reading.frequency, relativeTo: target.frequency)
         heardNote = reading.note
     }
 

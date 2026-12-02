@@ -81,8 +81,7 @@ struct PositionsView: View {
     }
     
     func tunerUpdated(_ reading: TunerReading) {
-        // No octave folding here: positions an octave apart must not read as matches.
-        meter = TuningMeter(reading: reading, target: targetNote, foldOctaves: false)
+        meter = TuningMeter(reading: reading, target: targetNote)
     }
 }
 
@@ -112,7 +111,7 @@ private extension PositionsView {
             Text("""
 
 This mode will allow you to find the correct location for each finger \
-position on the neck of your shamisen. We'll start by tuning the ichi-no-ito (top string). \
+position on the neck of your shamisen. You can use it to mark finger positions or make your own hommade fujaku strip. We'll use the ichi-no-ito (thickest string) for this exercise. \
 Pluck the open string and tune until you get a match. This is position 0.
 
 When you are done with position 0, hit the "next" button. Then press down on the \
