@@ -111,7 +111,7 @@ private extension PositionsView {
             Text("""
 
 This mode will allow you to find the correct location for each finger \
-position on the neck of your shamisen. You can use it to mark finger positions or make your own hommade fujaku strip. We'll use the ichi-no-ito (thickest string) for this exercise. \
+position on the neck of your shamisen. You can then mark the finger positions with tape or make your own homemade fujaku strip. We'll use the ichi-no-ito (thickest string) for this exercise. \
 Pluck the open string and tune until you get a match. This is position 0.
 
 When you are done with position 0, hit the "next" button. Then press down on the \
