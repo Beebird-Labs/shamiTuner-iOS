@@ -120,8 +120,13 @@ struct SettingsView: View {
                 store.reset()
                 Task {
                     try? await Task.sleep(for: .seconds(0.5))
-                    showThanks.toggle()
+                    showThanks = true
                 }
+            }
+            .alert("Thank you!", isPresented: $showThanks) {
+                Button("You're welcome", role: .cancel) { }
+            } message: {
+                Text("Your tip helps keep shamiTuner going.")
             }
             .alert(isPresented: $store.hasError, error: store.error) { }
             .sheet(isPresented: $showCustomTunings) {
