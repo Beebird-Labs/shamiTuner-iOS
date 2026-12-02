@@ -10,14 +10,13 @@
 		835CFF962B9EC1B100A60A13 /* TipsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 835CFF952B9EC1B100A60A13 /* TipsStore.swift */; };
 		835CFF982B9EC20600A60A13 /* shamiTuner.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 835CFF972B9EC20600A60A13 /* shamiTuner.storekit */; };
 		8362AFCA2B9D654B00DA5F07 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8362AFC92B9D654B00DA5F07 /* AboutView.swift */; };
-		8362AFCE2B9D68B200DA5F07 /* AcknowledgementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8362AFCD2B9D68B200DA5F07 /* AcknowledgementsView.swift */; };
 		8362AFD02B9D6CCD00DA5F07 /* AppTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8362AFCF2B9D6CCD00DA5F07 /* AppTabView.swift */; };
 		8370E6782B9D487500E05F18 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8370E6772B9D487500E05F18 /* SettingsView.swift */; };
-		C0570A1E2F00000000000002 /* CustomTuningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0570A1E2F00000000000001 /* CustomTuningView.swift */; };
 		83AC03A42BA259E500A3868F /* PositionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83AC03A32BA259E500A3868F /* PositionsView.swift */; };
 		83E32F932B9D082A00D29412 /* shamiTunerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32F922B9D082A00D29412 /* shamiTunerApp.swift */; };
 		83E32F952B9D082A00D29412 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32F942B9D082A00D29412 /* ContentView.swift */; };
 		83E32F972B9D082A00D29412 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 83E32F962B9D082A00D29412 /* Assets.xcassets */; };
+		C0570C022F00000000000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C0570C012F00000000000001 /* PrivacyInfo.xcprivacy */; };
 		83E32F9A2B9D082A00D29412 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 83E32F992B9D082A00D29412 /* Preview Assets.xcassets */; };
 		83E32FC32B9D087700D29412 /* finger_position_data.json in Resources */ = {isa = PBXBuildFile; fileRef = 83E32FBC2B9D087700D29412 /* finger_position_data.json */; };
 		83E32FC42B9D087700D29412 /* FingerPosition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FBE2B9D087700D29412 /* FingerPosition.swift */; };
@@ -26,6 +25,7 @@
 		83E32FC72B9D087700D29412 /* Tuning.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FC12B9D087700D29412 /* Tuning.swift */; };
 		83E32FCE2B9D089400D29412 /* Tuner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FCC2B9D089400D29412 /* Tuner.swift */; };
 		83E32FD82B9D09E300D29412 /* UserPreferencesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FCA2B9D087F00D29412 /* UserPreferencesManager.swift */; };
+		C0570A1E2F00000000000002 /* CustomTuningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0570A1E2F00000000000001 /* CustomTuningView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -49,15 +49,14 @@
 		835CFF952B9EC1B100A60A13 /* TipsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipsStore.swift; sourceTree = "<group>"; };
 		835CFF972B9EC20600A60A13 /* shamiTuner.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = shamiTuner.storekit; sourceTree = "<group>"; };
 		8362AFC92B9D654B00DA5F07 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
-		8362AFCD2B9D68B200DA5F07 /* AcknowledgementsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AcknowledgementsView.swift; sourceTree = "<group>"; };
 		8362AFCF2B9D6CCD00DA5F07 /* AppTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTabView.swift; sourceTree = "<group>"; };
 		8370E6772B9D487500E05F18 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
-		C0570A1E2F00000000000001 /* CustomTuningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomTuningView.swift; sourceTree = "<group>"; };
 		83AC03A32BA259E500A3868F /* PositionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PositionsView.swift; sourceTree = "<group>"; };
 		83E32F8F2B9D082A00D29412 /* shamiTuner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = shamiTuner.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		83E32F922B9D082A00D29412 /* shamiTunerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = shamiTunerApp.swift; sourceTree = "<group>"; };
 		83E32F942B9D082A00D29412 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		83E32F962B9D082A00D29412 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C0570C012F00000000000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		83E32F992B9D082A00D29412 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		83E32FBC2B9D087700D29412 /* finger_position_data.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = finger_position_data.json; sourceTree = "<group>"; };
 		83E32FBE2B9D087700D29412 /* FingerPosition.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FingerPosition.swift; sourceTree = "<group>"; };
@@ -66,13 +65,22 @@
 		83E32FC12B9D087700D29412 /* Tuning.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Tuning.swift; sourceTree = "<group>"; };
 		83E32FCA2B9D087F00D29412 /* UserPreferencesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserPreferencesManager.swift; sourceTree = "<group>"; };
 		83E32FCC2B9D089400D29412 /* Tuner.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Tuner.swift; sourceTree = "<group>"; };
+		C0570A1E2F00000000000001 /* CustomTuningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomTuningView.swift; sourceTree = "<group>"; };
 		C0570B012F00000000000000 /* shamiTunerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = shamiTunerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0570B022F00000000000000 /* shamiTunerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = shamiTunerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		C0570B012F00000000000009 /* shamiTunerTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = shamiTunerTests; sourceTree = "<group>"; };
-		C0570B022F00000000000009 /* shamiTunerUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = shamiTunerUITests; sourceTree = "<group>"; };
+		C0570B012F00000000000009 /* shamiTunerTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = shamiTunerTests;
+			sourceTree = "<group>";
+		};
+		C0570B022F00000000000009 /* shamiTunerUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = shamiTunerUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -128,11 +136,11 @@
 				83E32FC22B9D087700D29412 /* Model */,
 				83E32F922B9D082A00D29412 /* shamiTunerApp.swift */,
 				83E32F962B9D082A00D29412 /* Assets.xcassets */,
+				C0570C012F00000000000001 /* PrivacyInfo.xcprivacy */,
 				83E32F982B9D082A00D29412 /* Preview Content */,
 				8362AFC92B9D654B00DA5F07 /* AboutView.swift */,
 				83E32F942B9D082A00D29412 /* ContentView.swift */,
 				83AC03A32BA259E500A3868F /* PositionsView.swift */,
-				8362AFCD2B9D68B200DA5F07 /* AcknowledgementsView.swift */,
 				8362AFCF2B9D6CCD00DA5F07 /* AppTabView.swift */,
 				835CFF952B9EC1B100A60A13 /* TipsStore.swift */,
 				8370E6772B9D487500E05F18 /* SettingsView.swift */,
@@ -278,8 +286,8 @@
 				en,
 				Base,
 			);
-			preferredProjectObjectVersion = 77;
 			mainGroup = 83E32F862B9D082A00D29412;
+			preferredProjectObjectVersion = 77;
 			productRefGroup = 83E32F902B9D082A00D29412 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -298,6 +306,7 @@
 			files = (
 				83E32F9A2B9D082A00D29412 /* Preview Assets.xcassets in Resources */,
 				83E32F972B9D082A00D29412 /* Assets.xcassets in Resources */,
+				C0570C022F00000000000001 /* PrivacyInfo.xcprivacy in Resources */,
 				835CFF982B9EC20600A60A13 /* shamiTuner.storekit in Resources */,
 				83E32FC32B9D087700D29412 /* finger_position_data.json in Resources */,
 			);
@@ -327,7 +336,6 @@
 				83E32FC72B9D087700D29412 /* Tuning.swift in Sources */,
 				83E32FC42B9D087700D29412 /* FingerPosition.swift in Sources */,
 				83E32F952B9D082A00D29412 /* ContentView.swift in Sources */,
-				8362AFCE2B9D68B200DA5F07 /* AcknowledgementsView.swift in Sources */,
 				8362AFCA2B9D654B00DA5F07 /* AboutView.swift in Sources */,
 				8370E6782B9D487500E05F18 /* SettingsView.swift in Sources */,
 				C0570A1E2F00000000000002 /* CustomTuningView.swift in Sources */,
@@ -406,12 +414,11 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				DEAD_CODE_STRIPPING = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -432,6 +439,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -471,12 +479,11 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				DEAD_CODE_STRIPPING = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -490,6 +497,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -506,6 +514,7 @@
 				DEVELOPMENT_TEAM = LGVLMB428S;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "We use the microphone to help you tune your shamisen.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -517,11 +526,11 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.cstoffel.shamituner;
+				PRODUCT_BUNDLE_IDENTIFIER = com.beebirdlabs.shamituner;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -539,6 +548,7 @@
 				DEVELOPMENT_TEAM = LGVLMB428S;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "We use the microphone to help you tune your shamisen.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -550,11 +560,11 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.cstoffel.shamituner;
+				PRODUCT_BUNDLE_IDENTIFIER = com.beebirdlabs.shamituner;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -565,7 +575,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/shamiTuner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/shamiTuner";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = LGVLMB428S;
@@ -578,6 +587,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/shamiTuner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/shamiTuner";
 			};
 			name = Debug;
 		};
@@ -585,7 +595,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/shamiTuner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/shamiTuner";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = LGVLMB428S;
@@ -598,13 +607,13 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/shamiTuner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/shamiTuner";
 			};
 			name = Release;
 		};
 		C0570B022F00000000000007 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				TEST_TARGET_NAME = shamiTuner;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = LGVLMB428S;
@@ -617,13 +626,13 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = shamiTuner;
 			};
 			name = Debug;
 		};
 		C0570B022F00000000000008 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				TEST_TARGET_NAME = shamiTuner;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = LGVLMB428S;
@@ -636,6 +645,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = shamiTuner;
 			};
 			name = Release;
 		};
@@ -679,7 +689,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
 	};
 	rootObject = 83E32F872B9D082A00D29412 /* Project object */;
 }

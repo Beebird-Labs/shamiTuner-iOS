@@ -165,12 +165,14 @@ final class MeterTests: XCTestCase {
         XCTAssertEqual(meter.heardNote?.nameWithOctave, "G4")
     }
 
-    func testOctaveFolding() {
-        let octaveUp = reading(cents: 1203, relativeTo: a4)
-        XCTAssertEqual(TuningMeter(reading: octaveUp, target: a4).cents!, 3, accuracy: 1e-6)
-        XCTAssertEqual(TuningMeter(reading: octaveUp, target: a4, foldOctaves: false).cents!, 1203, accuracy: 1e-6)
-        // Not close to an octave: left alone.
-        XCTAssertEqual(TuningMeter(reading: reading(cents: 900, relativeTo: a4), target: a4).cents!, 900, accuracy: 1e-6)
+    func testOctavesDoNotMatch() {
+        // C5 heard against a C4 target (and vice versa) must not read as in tune.
+        for offset in [1200.0, -1200.0, 1203.0] {
+            let meter = TuningMeter(reading: reading(cents: offset, relativeTo: a4), target: a4)
+            XCTAssertEqual(meter.cents!, offset, accuracy: 1e-6)
+            XCTAssertFalse(meter.isInTune)
+            XCTAssertTrue(meter.isFarOff)
+        }
     }
 
     func testAutoSelectorNeedsAgreement() {
@@ -278,6 +280,35 @@ final class PitchDetectionTests: XCTestCase {
         XCTAssertFalse(results.isEmpty)
         for result in results {
             XCTAssertEqual(cents(result.frequency, 196), 0, accuracy: 2)
+        }
+    }
+
+    func testRepeatedPlucksKeepGivingReadings() {
+        // Re-plucking before the string dies away used to ratchet the noise gate upward
+        // until it rejected the instrument and the needle froze.
+        let pipeline = PitchPipeline(sampleRate: sampleRate)
+        let plucks = 8, samplesPerPluck = 48_000, chunk = 4800
+        var noise = SystemRandomNumberGenerator()
+        var readingsPerPluck: [Int] = []
+        for _ in 0..<plucks {
+            let signal = pluck(196, harmonics: [1, 0.6, 0.3], count: samplesPerPluck)
+                .map { $0 * 0.3 + Float.random(in: -0.0008...0.0008, using: &noise) }
+            var count = 0
+            signal.withUnsafeBufferPointer { all in
+                var start = 0
+                while start + chunk <= all.count {
+                    if pipeline.process(UnsafeBufferPointer(rebasing: all[start..<(start + chunk)])) != nil {
+                        count += 1
+                    }
+                    start += chunk
+                }
+            }
+            readingsPerPluck.append(count)
+        }
+        let first = readingsPerPluck[0]
+        XCTAssertGreaterThan(first, 0)
+        for (index, count) in readingsPerPluck.enumerated() {
+            XCTAssertGreaterThanOrEqual(count, first - 1, "pluck \(index + 1): \(readingsPerPluck)")
         }
     }
 

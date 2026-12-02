@@ -49,6 +49,7 @@ struct PositionsView: View {
                         .font(.system(size: 20, weight: .medium))
                         .padding(.horizontal, 12)
                         .padding(.vertical, 4)
+                        .foregroundStyle(Color.paper)
                 }
                 .modernButtonStyle(prominent: true)
                 .tint(.ink)
@@ -80,8 +81,7 @@ struct PositionsView: View {
     }
     
     func tunerUpdated(_ reading: TunerReading) {
-        // No octave folding here: positions an octave apart must not read as matches.
-        meter = TuningMeter(reading: reading, target: targetNote, foldOctaves: false)
+        meter = TuningMeter(reading: reading, target: targetNote)
     }
 }
 
@@ -111,7 +111,7 @@ private extension PositionsView {
             Text("""
 
 This mode will allow you to find the correct location for each finger \
-position on the neck of your shamisen. We'll start by tuning the ichi-no-ito (top string). \
+position on the neck of your shamisen. You can then mark the finger positions with tape or make your own homemade fujaku strip. We'll use the ichi-no-ito (thickest string) for this exercise. \
 Pluck the open string and tune until you get a match. This is position 0.
 
 When you are done with position 0, hit the "next" button. Then press down on the \
@@ -137,7 +137,7 @@ and continue on, marking each position as indicated.
                 .padding(6)
                 .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 .offset(y: -30)
-                .foregroundStyle(.white)
+                .foregroundStyle(Color(uiColor: .systemBackground))
         }
         
     }
