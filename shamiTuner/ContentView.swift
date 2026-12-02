@@ -53,6 +53,7 @@ struct ContentView: View {
                       status: tuner.status)
             Spacer(minLength: 24)
         }
+        .readableColumn()
         .paperBackground()
         .onChange(of: tuner.reading) { _, reading in
             tunerUpdated(reading)
@@ -94,7 +95,6 @@ struct ContentView: View {
             }
         }
         .fixedSize(horizontal: false, vertical: true)
-        .frame(maxHeight: 160)
         .clipShape(.rect(cornerRadius: 4))
         .shadow(color: .black.opacity(0.15), radius: 6, y: 3)
     }
@@ -147,6 +147,8 @@ struct TunerView : View {
                 .foregroundStyle(Color.ink.opacity(0.75))
                 .frame(minHeight: 22)
             ArcMeter(percent: meter.percent, isInTune: meter.isInTune)
+                // The arc's radius grows with width, so cap the width to keep it inside its height.
+                .frame(maxWidth: 420)
                 .frame(height: 170)
                 .padding(.horizontal, 16)
                 .padding(.top, 8)

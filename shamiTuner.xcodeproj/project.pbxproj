@@ -16,7 +16,6 @@
 		83E32F932B9D082A00D29412 /* shamiTunerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32F922B9D082A00D29412 /* shamiTunerApp.swift */; };
 		83E32F952B9D082A00D29412 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32F942B9D082A00D29412 /* ContentView.swift */; };
 		83E32F972B9D082A00D29412 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 83E32F962B9D082A00D29412 /* Assets.xcassets */; };
-		C0570C022F00000000000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C0570C012F00000000000001 /* PrivacyInfo.xcprivacy */; };
 		83E32F9A2B9D082A00D29412 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 83E32F992B9D082A00D29412 /* Preview Assets.xcassets */; };
 		83E32FC32B9D087700D29412 /* finger_position_data.json in Resources */ = {isa = PBXBuildFile; fileRef = 83E32FBC2B9D087700D29412 /* finger_position_data.json */; };
 		83E32FC42B9D087700D29412 /* FingerPosition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FBE2B9D087700D29412 /* FingerPosition.swift */; };
@@ -26,6 +25,7 @@
 		83E32FCE2B9D089400D29412 /* Tuner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FCC2B9D089400D29412 /* Tuner.swift */; };
 		83E32FD82B9D09E300D29412 /* UserPreferencesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E32FCA2B9D087F00D29412 /* UserPreferencesManager.swift */; };
 		C0570A1E2F00000000000002 /* CustomTuningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0570A1E2F00000000000001 /* CustomTuningView.swift */; };
+		C0570C022F00000000000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C0570C012F00000000000001 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -56,7 +56,6 @@
 		83E32F922B9D082A00D29412 /* shamiTunerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = shamiTunerApp.swift; sourceTree = "<group>"; };
 		83E32F942B9D082A00D29412 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		83E32F962B9D082A00D29412 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		C0570C012F00000000000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		83E32F992B9D082A00D29412 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		83E32FBC2B9D087700D29412 /* finger_position_data.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = finger_position_data.json; sourceTree = "<group>"; };
 		83E32FBE2B9D087700D29412 /* FingerPosition.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FingerPosition.swift; sourceTree = "<group>"; };
@@ -68,6 +67,7 @@
 		C0570A1E2F00000000000001 /* CustomTuningView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomTuningView.swift; sourceTree = "<group>"; };
 		C0570B012F00000000000000 /* shamiTunerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = shamiTunerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0570B022F00000000000000 /* shamiTunerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = shamiTunerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C0570C012F00000000000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -515,6 +515,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "We use the microphone to help you tune your shamisen.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -549,6 +550,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "We use the microphone to help you tune your shamisen.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
