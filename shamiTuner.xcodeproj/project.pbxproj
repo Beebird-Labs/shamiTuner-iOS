@@ -27,6 +27,7 @@
 		83F1A0012D00000000C0FFEE /* FingerPositionTutorial.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83F1A0022D00000000C0FFEE /* FingerPositionTutorial.swift */; };
 		C0570A1E2F00000000000002 /* CustomTuningView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0570A1E2F00000000000001 /* CustomTuningView.swift */; };
 		C0570C022F00000000000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C0570C012F00000000000001 /* PrivacyInfo.xcprivacy */; };
+		C0570D012F00000000000004 /* LandscapeSplit.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0570D012F00000000000003 /* LandscapeSplit.swift */; };
 		C0570D012F00000000000002 /* AppLocale.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0570D012F00000000000001 /* AppLocale.swift */; };
 		C0570D022F00000000000002 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C0570D022F00000000000001 /* Localizable.xcstrings */; };
 		C0570D032F00000000000002 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C0570D032F00000000000001 /* InfoPlist.xcstrings */; };
@@ -73,6 +74,7 @@
 		C0570B012F00000000000000 /* shamiTunerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = shamiTunerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0570B022F00000000000000 /* shamiTunerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = shamiTunerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0570C012F00000000000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		C0570D012F00000000000003 /* LandscapeSplit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LandscapeSplit.swift; sourceTree = "<group>"; };
 		C0570D012F00000000000001 /* AppLocale.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLocale.swift; sourceTree = "<group>"; };
 		C0570D022F00000000000001 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		C0570D032F00000000000001 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
@@ -194,6 +196,7 @@
 			children = (
 				83E32FCA2B9D087F00D29412 /* UserPreferencesManager.swift */,
 				C0570D012F00000000000001 /* AppLocale.swift */,
+				C0570D012F00000000000003 /* LandscapeSplit.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -364,6 +367,7 @@
 				83E32FC62B9D087700D29412 /* shamiTunerProductIdentifiers.swift in Sources */,
 				83E32FC52B9D087700D29412 /* Notes.swift in Sources */,
 				C0570D012F00000000000002 /* AppLocale.swift in Sources */,
+				C0570D012F00000000000004 /* LandscapeSplit.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -102,6 +102,7 @@ struct SettingsView: View {
                 }
             }
             .scrollContentBackground(.hidden)
+            .readableColumn(maxWidth: 700)
             .paperBackground()
             .navigationTitle("Settings")
             .overlay {
