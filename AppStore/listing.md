@@ -50,7 +50,7 @@ Secondary: Utilities
 ## URLs
 - Support URL: _needed_ (a GitHub Pages page, or a contact page)
 - Marketing URL: optional
-- Privacy Policy URL: https://beebirdlabs.com/shamituner/privacy/
+- Privacy Policy URL: https://beebirdlabs.com/privacy/
 
 ## App Privacy questionnaire
 Data Not Collected. Audio is processed on the device and never leaves it, the app has no analytics and no accounts, and tips go through Apple's StoreKit.
