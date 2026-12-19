@@ -20,40 +20,14 @@ struct ContentView: View {
     }
     
     var body: some View {
-        VStack(spacing: 0) {
-            Image("logo")
-                .renderingMode(.template)
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .padding(.horizontal, 60)
-                .padding(.top, 8)
-                .foregroundStyle(Color.ink)
-            Spacer(minLength: 12)
-            StringSegmentedControl(titles: ShamisenString.japaneseNames,
-                                   subtitles: ShamisenString.romanizedNames,
-                                   selection: $selectedStringIndex)
-                .padding(.horizontal, 24)
-            saoView
-                .padding(.top, 20)
-                .padding(.horizontal, 16)
-            HStack {
-                Spacer()
-                Text("Automatic Mode")
-                    .foregroundStyle(Color.ink)
-                Toggle("Automatic Mode", isOn: $prefsManager.automaticModeOn)
-                    .labelsHidden()
-                    .tint(.ink)
+        GeometryReader { geo in
+            if isLandscapeLayout(geo.size) {
+                landscapeLayout
+            } else {
+                portraitLayout
+                    .readableColumn()
             }
-            .padding(.horizontal, 24)
-            .padding(.top, 12)
-            Spacer(minLength: 8)
-            TunerView(noteName: noteName,
-                      frequency: tuningNoteForString(string: selectedStringIndex).frequency,
-                      meter: meter,
-                      status: tuner.status)
-            Spacer(minLength: 24)
         }
-        .readableColumn()
         .paperBackground()
         .onChange(of: tuner.reading) { _, reading in
             tunerUpdated(reading)
@@ -66,6 +40,73 @@ struct ContentView: View {
         }
     }
     
+    private var portraitLayout: some View {
+        VStack(spacing: 0) {
+            Image("logo")
+                .renderingMode(.template)
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .padding(.horizontal, 60)
+                .padding(.top, 8)
+                .foregroundStyle(Color.ink)
+            Spacer(minLength: 12)
+            stringPicker
+                .padding(.horizontal, 24)
+            saoView
+                .padding(.top, 20)
+                .padding(.horizontal, 16)
+            autoModeToggle
+                .padding(.horizontal, 24)
+                .padding(.top, 12)
+            Spacer(minLength: 8)
+            tunerView
+            Spacer(minLength: 24)
+        }
+    }
+
+    /// A wide iPad: the logo on top, string controls on the left and the meter on the right.
+    private var landscapeLayout: some View {
+        LandscapeSplit {
+            VStack(spacing: 0) {
+                stringPicker
+                saoView.padding(.top, 16)
+                autoModeToggle.padding(.top, 8)
+            }
+        } end: { scale in
+            TunerView(noteName: noteName,
+                      frequency: tuningNoteForString(string: selectedStringIndex).frequency,
+                      meter: meter,
+                      status: tuner.status,
+                      showsReadout: true,
+                      scale: scale)
+        }
+    }
+
+    private var stringPicker: some View {
+        StringSegmentedControl(titles: ShamisenString.japaneseNames,
+                               subtitles: AppLocale.showRomaji ? ShamisenString.romanizedNames : [],
+                               selection: $selectedStringIndex)
+    }
+
+    private var autoModeToggle: some View {
+        HStack {
+            Spacer()
+            Text("Auto Mode")
+                .foregroundStyle(Color.ink)
+            Toggle("Auto Mode", isOn: $prefsManager.automaticModeOn)
+                .labelsHidden()
+                .tint(.ink)
+        }
+    }
+
+    private var tunerView: some View {
+        TunerView(noteName: noteName,
+                  frequency: tuningNoteForString(string: selectedStringIndex).frequency,
+                  meter: meter,
+                  status: tuner.status,
+                  showsReadout: true)
+    }
+
     private var saoView: some View {
         ZStack {
             Image("sao")
@@ -127,31 +168,59 @@ struct TunerView : View {
     var frequency: Double? = nil
     var meter: TuningMeter
     var status: Tuner.Status = .listening
+    /// True on the tuner tab, which shows the note and frequency on one line below the meter.
+    var showsReadout = false
+    /// 1 on iPhone; larger when a wide iPad gives the meter more room.
+    var scale: CGFloat = 1
+    @Bindable private var prefsManager = UserPreferencesManager.manager
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
         VStack(spacing: 4) {
-            if !noteName.isEmpty {
-                Text(noteName)
-                    .font(.system(size: 96, weight: .regular, design: .serif))
-                    .foregroundStyle(Color.ink)
-                    .contentTransition(.numericText())
-            }
-            if let frequency {
-                Text(String(format: "%.2f Hz", frequency))
-                    .font(.title3)
-                    .monospacedDigit()
-                    .foregroundStyle(Color.ink)
-            }
             hint
                 .font(.callout)
                 .foregroundStyle(Color.ink.opacity(0.75))
-                .frame(minHeight: 22)
-            ArcMeter(percent: meter.percent, isInTune: meter.isInTune)
-                // The arc's radius grows with width, so cap the width to keep it inside its height.
-                .frame(maxWidth: 420)
-                .frame(height: 170)
+                .multilineTextAlignment(.center)
+                .frame(minHeight: 44 * scale)
+            meterView
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
+            if showsReadout { readout.padding(.top, 15) }
+        }
+    }
+
+    @ViewBuilder private var meterView: some View {
+        let meter = ArcMeter(percent: meter.percent, isInTune: meter.isInTune)
+        if scale > 1 {
+            // Drawn at phone size, then enlarged to the room a wide iPad has.
+            meter
+                .frame(width: 420, height: 170)
+                .scaleEffect(scale)
+                .frame(width: 420 * scale, height: 170 * scale)
+        } else {
+            // The arc's radius grows with width, so cap the width to keep it inside its height.
+            meter
+                .frame(maxWidth: 420)
+                .frame(height: 170)
+        }
+    }
+
+    /// The target note and, if turned on in Settings, its frequency, on one line.
+    private var readout: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            if !noteName.isEmpty {
+                // Larger where there is room, as on iPad.
+                Text(noteName)
+                    .font(.system(size: (sizeClass == .regular ? 115 : 96) * scale, weight: .regular, design: .serif))
+                    .foregroundStyle(Color.ink)
+                    .contentTransition(.numericText())
+            }
+            if let frequency, prefsManager.showFrequency {
+                Text(String(format: "(%.2f Hz)", frequency))
+                    .font(scale > 1 ? .title2 : .title3)
+                    .monospacedDigit()
+                    .foregroundStyle(Color.ink)
+            }
         }
     }
 
@@ -164,8 +233,12 @@ struct TunerView : View {
             Text(message)
         case .idle, .listening:
             if meter.isFarOff, let cents = meter.cents, let heard = meter.heardNote {
-                Label("Hearing \(heard.nameWithOctave): tune \(cents < 0 ? "up" : "down")",
-                      systemImage: cents < 0 ? "arrow.up" : "arrow.down")
+                VStack(spacing: 2) {
+                    Label("Hearing \(heard.nameWithOctave)",
+                          systemImage: cents < 0 ? "arrow.up" : "arrow.down")
+                    Text(cents < 0 ? LocalizedStringKey("Tune up (tighten the itomaki)")
+                                   : LocalizedStringKey("Tune down (loosen the itomaki)"))
+                }
             } else {
                 Text(" ")
             }
@@ -279,7 +352,8 @@ struct ArcMeter: View {
         }
         .accessibilityElement()
         .accessibilityLabel("Tuning meter")
-        .accessibilityValue(isInTune ? "In tune" : percent < 0 ? "Flat" : "Sharp")
+        .accessibilityValue(isInTune ? LocalizedStringKey("In tune")
+                            : percent < 0 ? LocalizedStringKey("Flat") : LocalizedStringKey("Sharp"))
     }
 
     private var needleAngle: Double {

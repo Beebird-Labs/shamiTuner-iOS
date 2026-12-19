@@ -19,7 +19,7 @@ enum TipsError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .failedVerification:
-            return "User transaction verification failed"
+            return String(localized: "User transaction verification failed")
         case .system(let err):
             return err.localizedDescription
         }

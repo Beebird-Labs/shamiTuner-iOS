@@ -21,42 +21,34 @@ struct PositionsView: View {
     }
         
     var body: some View {
-        ZStack {
-            VStack {
-                Image("logo")
-                    .renderingMode(.template)
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .padding(.horizontal, 60)
-                    .padding(.top, 8)
-                    .foregroundStyle(Color.ink)
-                Spacer()
-                Text("Position Name: \"\(fingerPositions[positionIndex].position)\" \nNote: \(targetNote.description)")
-                    .font(.system(size: 28, design: .serif))
-                    .foregroundStyle(Color.ink)
-                    .padding(20)
-                    .multilineTextAlignment(.center)
-                TunerView(noteName: "", meter: meter, status: tuner.status)
-                Spacer()
-                Button {
-                    if  positionIndex + 1 >= fingerPositions.count {
-                        positionIndex = 0
-                    } else {
-                        positionIndex += 1
+        GeometryReader { geo in
+            if isLandscapeLayout(geo.size) {
+                LandscapeSplit {
+                    VStack(spacing: 0) {
+                        positionLabel
+                        nextButton
                     }
-                } label: {
-                    Text(positionIndex + 1 >= fingerPositions.count ? "Start over" : "Next")
-                        .font(.system(size: 20, weight: .medium))
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 4)
-                        .foregroundStyle(Color.paper)
+                } end: { scale in
+                    TunerView(noteName: "", meter: meter, status: tuner.status, scale: scale)
                 }
-                .modernButtonStyle(prominent: true)
-                .tint(.ink)
-                .padding(20)
-                Spacer()
+            } else {
+                VStack {
+                    Image("logo")
+                        .renderingMode(.template)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .padding(.horizontal, 60)
+                        .padding(.top, 8)
+                        .foregroundStyle(Color.ink)
+                    Spacer()
+                    positionLabel
+                    TunerView(noteName: "", meter: meter, status: tuner.status)
+                    Spacer()
+                    nextButton
+                    Spacer()
+                }
+                .readableColumn()
             }
-            .readableColumn()
         }
         .overlay(alignment: .topTrailing) {
             Button {
@@ -94,6 +86,33 @@ struct PositionsView: View {
         .toolbarVisibility(showTips ? .hidden : .visible, for: .tabBar)
     }
     
+    private var positionLabel: some View {
+        Text("Position Name: \"\(fingerPositions[positionIndex].position)\"\nNote: \(targetNote.description)")
+            .font(.system(size: 28, design: .serif))
+            .foregroundStyle(Color.ink)
+            .padding(20)
+            .multilineTextAlignment(.center)
+    }
+
+    private var nextButton: some View {
+        Button {
+            if positionIndex + 1 >= fingerPositions.count {
+                positionIndex = 0
+            } else {
+                positionIndex += 1
+            }
+        } label: {
+            Text(positionIndex + 1 >= fingerPositions.count ? "Start over" : "Next")
+                .font(.system(size: 20, weight: .medium))
+                .padding(.horizontal, 12)
+                .padding(.vertical, 4)
+                .foregroundStyle(Color.paper)
+        }
+        .modernButtonStyle(prominent: true)
+        .tint(.ink)
+        .padding(20)
+    }
+
     func tunerUpdated(_ reading: TunerReading) {
         meter = TuningMeter(reading: reading, target: targetNote)
     }

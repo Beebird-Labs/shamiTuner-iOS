@@ -106,7 +106,7 @@ final class Tuner {
             let input = engine.inputNode
             let format = input.outputFormat(forBus: 0)
             guard format.channelCount > 0, format.sampleRate > 0 else {
-                status = .unavailable("No microphone input is available.")
+                status = .unavailable(String(localized: "No microphone input is available."))
                 return
             }
 
