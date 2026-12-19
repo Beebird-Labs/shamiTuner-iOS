@@ -31,7 +31,7 @@ struct PositionsView: View {
                     .padding(.top, 8)
                     .foregroundStyle(Color.ink)
                 Spacer()
-                Text("Position Name: \"\(fingerPositions[positionIndex].position)\" \nNote: \(targetNote.description)")
+                Text("Position Name: \"\(fingerPositions[positionIndex].position)\"\nNote: \(targetNote.description)")
                     .font(.system(size: 28, design: .serif))
                     .foregroundStyle(Color.ink)
                     .padding(20)

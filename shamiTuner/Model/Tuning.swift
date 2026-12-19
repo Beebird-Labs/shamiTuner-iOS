@@ -39,7 +39,7 @@ enum TuningName: Int, CaseIterable {
     }
 
     /// For example "二上り (ni agari)".
-    var displayName: String { "\(japaneseName) (\(romanizedName))" }
+    var displayName: String { AppLocale.showRomaji ? "\(japaneseName) (\(romanizedName))" : japaneseName }
 
     /// The preset whose intervals match, if any.
     init?(intervals: [Int]) {
@@ -99,7 +99,7 @@ struct CustomTuning: Codable, Equatable, Identifiable {
 
     var displayName: String {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        let base = trimmed.isEmpty ? "Custom" : trimmed
+        let base = trimmed.isEmpty ? String(localized: "Custom") : trimmed
         return showNotesAfterName ? "\(base) (\(notesDescription))" : base
     }
 
@@ -117,7 +117,7 @@ enum ShamisenString {
     /// For example "一の糸 (ichi no ito)".
     static func displayName(_ index: Int) -> String {
         let i = min(max(index, 0), 2)
-        return "\(japaneseNames[i]) (\(romanizedNames[i]))"
+        return AppLocale.showRomaji ? "\(japaneseNames[i]) (\(romanizedNames[i]))" : japaneseNames[i]
     }
 }
 
@@ -162,13 +162,14 @@ enum ShamisenKey {
     /// For example "四本 (4 hon) · C".
     static func name(forIndex index: Int) -> String {
         let i = min(max(index, 0), count - 1)
-        return "\(kanjiNumbers[i])本 (\(i + 1) hon) · \(note(forIndex: i).description)"
+        let hon = AppLocale.showRomaji ? "本 (\(i + 1) hon)" : "本"
+        return "\(kanjiNumbers[i])\(hon) · \(note(forIndex: i).description)"
     }
 
     /// Picker label, with the default key marked.
     static func pickerName(forIndex index: Int) -> String {
         let name = name(forIndex: index)
-        return index == defaultIndex ? "\(name) (default)" : name
+        return index == defaultIndex ? String(localized: "\(name) (default)") : name
     }
 
     static var selectedBaseNote: Note {

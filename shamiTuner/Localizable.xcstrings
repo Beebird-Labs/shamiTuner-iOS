@@ -1,0 +1,673 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.1",
+  "strings": {
+    "Auto Mode": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動モード"
+          }
+        }
+      }
+    },
+    "Tuning": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チューニング"
+          }
+        }
+      }
+    },
+    "Finger Positions": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "勘所"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャンセル"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完了"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除"
+          }
+        }
+      }
+    },
+    "Edit": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "編集"
+          }
+        }
+      }
+    },
+    "Skip": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スキップ"
+          }
+        }
+      }
+    },
+    "Previous": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前へ"
+          }
+        }
+      }
+    },
+    "Next": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次へ"
+          }
+        }
+      }
+    },
+    "Let's go": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "始める"
+          }
+        }
+      }
+    },
+    "Start over": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最初から"
+          }
+        }
+      }
+    },
+    "Tuning meter": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チューニングメーター"
+          }
+        }
+      }
+    },
+    "In tune": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音が合っています"
+          }
+        }
+      }
+    },
+    "Flat": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "低い"
+          }
+        }
+      }
+    },
+    "Sharp": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高い"
+          }
+        }
+      }
+    },
+    "Microphone access is off. Turn it on in Settings.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マイクへのアクセスがオフです。設定でオンにしてください。"
+          }
+        }
+      }
+    },
+    "No microphone input is available.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マイク入力が利用できません。"
+          }
+        }
+      }
+    },
+    "Hearing %@": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検出音：%@"
+          }
+        }
+      }
+    },
+    "Tune up (tighten the itomaki)": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "糸巻きを締めてください"
+          }
+        }
+      }
+    },
+    "Tune down (loosen the itomaki)": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "糸巻きをゆるめてください"
+          }
+        }
+      }
+    },
+    "Position Name: \"%@\"\nNote: %@": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "勘所: \"%@\"\n音: %@"
+          }
+        }
+      }
+    },
+    "Show finger position tutorial": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "勘所のチュートリアルを表示"
+          }
+        }
+      }
+    },
+    "Finger Position Mode": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "勘所モード"
+          }
+        }
+      }
+    },
+    "Closes the tutorial": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チュートリアルを閉じます"
+          }
+        }
+      }
+    },
+    "Step %lld of %lld": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ステップ %1$lld / %2$lld"
+          }
+        }
+      }
+    },
+    "open": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開放"
+          }
+        }
+      }
+    },
+    "For position %@, the open string, pluck the ichi-no-ito (thickest string) and adjust the itomaki until it is in tune. Then tap Next to continue finding the other positions. This is the last time you will turn the itomaki! Once you are in tune, don't turn it again during this process.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "勘所%@(開放弦)です。一の糸(いちばん太い糸)を弾きながら、音が合うまで糸巻きを回して調整してください。調整できたら「次へ」をタップして、ほかの勘所を探しましょう。糸巻きを回すのはこれが最後です。音が合ったら、この作業中は二度と回さないでください。"
+          }
+        }
+      }
+    },
+    "Press the ichi-no-ito with your index finger and slide down the neck, plucking as you go, until the string is in tune again. Mark this as position %@ and tap Next.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一の糸を人差し指で押さえ、弾きながらネックを下へすべらせて、もう一度音が合う位置を探します。そこを勘所%@として印をつけ、「次へ」をタップしてください。"
+          }
+        }
+      }
+    },
+    "Keep sliding and plucking until the string is in tune again. Mark this as position %@ and tap Next.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "そのまま弾きながらすべらせて、もう一度音が合う位置を探します。そこを勘所%@として印をつけ、「次へ」をタップしてください。"
+          }
+        }
+      }
+    },
+    "Continue down the neck, marking each position. Remember, don't turn the itomaki after position %@!": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ネックを下へ進みながら、各勘所に印をつけていきましょう。勘所%@のあとは、糸巻きを回さないようにしてください。"
+          }
+        }
+      }
+    },
+    "Key": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一の糸の高さ"
+          }
+        }
+      }
+    },
+    "%@ (default)": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (デフォルト)"
+          }
+        }
+      }
+    },
+    "Pitch": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音高"
+          }
+        }
+      }
+    },
+    "The custom tuning sets its own notes, so the key does not apply.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カスタム調弦は独自の音を使うため、本の設定は適用されません。"
+          }
+        }
+      }
+    },
+    "The key sets the pitch of ichi no ito.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選んだ本によって、一の糸の音高が決まります。"
+          }
+        }
+      }
+    },
+    "A4 = %lld Hz": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A4 = %lld Hz"
+          }
+        }
+      }
+    },
+    "Display": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表示"
+          }
+        }
+      }
+    },
+    "Show frequency": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "周波数を表示"
+          }
+        }
+      }
+    },
+    "About": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このアプリについて"
+          }
+        }
+      }
+    },
+    "Tip the developer": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開発者にチップを贈る"
+          }
+        }
+      }
+    },
+    "Enjoying the app so far?": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリを気に入っていただけましたか?"
+          }
+        }
+      }
+    },
+    "If you find this app useful and you would like to support the continued development of shamiTuner, help me out by sending me a tip.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このアプリがお役に立てて、shamiTunerの開発をこれからも応援していただけるなら、チップを贈っていただけると嬉しいです。"
+          }
+        }
+      }
+    },
+    "Thank you!": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ありがとうございます!"
+          }
+        }
+      }
+    },
+    "Your tip helps keep shamiTuner going.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いただいたチップは、shamiTunerの開発の励みになります。"
+          }
+        }
+      }
+    },
+    "You're welcome": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "どういたしまして"
+          }
+        }
+      }
+    },
+    "User transaction verification failed": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入の取引を確認できませんでした"
+          }
+        }
+      }
+    },
+    "Custom": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カスタム"
+          }
+        }
+      }
+    },
+    "Custom Tuning": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カスタム調弦"
+          }
+        }
+      }
+    },
+    "Custom Tunings": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カスタム調弦"
+          }
+        }
+      }
+    },
+    "Custom tunings…": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カスタム調弦…"
+          }
+        }
+      }
+    },
+    "Tap a tuning to use it. Swipe left to edit or delete.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "調弦をタップすると使用できます。左にスワイプして編集または削除ができます。"
+          }
+        }
+      }
+    },
+    "No Custom Tunings": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カスタム調弦がありません"
+          }
+        }
+      }
+    },
+    "Add a tuning by choosing a note for each string.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各糸の音を選んで調弦を追加します。"
+          }
+        }
+      }
+    },
+    "Add Tuning": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "調弦を追加"
+          }
+        }
+      }
+    },
+    "New Tuning": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新規調弦"
+          }
+        }
+      }
+    },
+    "Edit Tuning": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "調弦を編集"
+          }
+        }
+      }
+    },
+    "In use": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用中"
+          }
+        }
+      }
+    },
+    "Name (optional)": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前(任意)"
+          }
+        }
+      }
+    },
+    "Show the notes after the name": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前のあとに音名を表示"
+          }
+        }
+      }
+    },
+    "Ichi no ito is tuned in the usual 本 range; each higher string is the next matching note above. The key setting does not apply to a custom tuning.": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一の糸は通常の「本」の音域で調弦されます。二の糸と三の糸は、それより上で最も近い同じ音名の音に調弦されます。本の設定はカスタム調弦には適用されません。"
+          }
+        }
+      }
+    },
+    "Created by": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "制作"
+          }
+        }
+      }
+    },
+    "Version %@ (%@)": {
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン %1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "Tuning (picker)": {
+      "comment": "Settings picker label",
+      "localizations": {
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "調弦"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuning"
+          }
+        }
+      }
+    }
+  }
+}

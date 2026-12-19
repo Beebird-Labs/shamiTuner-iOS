@@ -40,7 +40,7 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section(header: Spacer()) {
-                    Picker("Tuning", selection: tuningSelection) {
+                    Picker("Tuning (picker)", selection: tuningSelection) {
                         ForEach(TuningName.allCases, id: \.rawValue) { tuning in
                             Text(tuning.displayName)
                                 .tag(TuningChoice.preset(tuning))
@@ -75,8 +75,14 @@ struct SettingsView: View {
                     Text("Pitch")
                 } footer: {
                     Text(prefsManager.isCustomTuningSelected
-                         ? "The custom tuning sets its own notes, so the key does not apply."
-                         : "The key sets the pitch of ichi no ito.")
+                         ? LocalizedStringKey("The custom tuning sets its own notes, so the key does not apply.")
+                         : LocalizedStringKey("The key sets the pitch of ichi no ito."))
+                }
+                Section {
+                    Toggle("Show frequency", isOn: $prefsManager.showFrequency)
+                        .tint(.ink)
+                } header: {
+                    Text("Display")
                 }
                 Section{
                     HStack{

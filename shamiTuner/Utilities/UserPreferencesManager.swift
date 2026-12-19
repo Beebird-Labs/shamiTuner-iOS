@@ -31,6 +31,7 @@ final class UserPreferencesManager {
             selectedBaseNoteIndex = ShamisenKey.index(for: note)
         }
         automaticModeOn = defaults.bool(forKey: "automaticModeOn")
+        showFrequency = defaults.bool(forKey: "showFrequency")
         if let data = defaults.data(forKey: "customTunings"),
            let stored = try? JSONDecoder().decode([CustomTuning].self, from: data) {
             customTunings = stored
@@ -97,5 +98,10 @@ final class UserPreferencesManager {
 
     var automaticModeOn: Bool = false {
         didSet { defaults.set(automaticModeOn, forKey: "automaticModeOn") }
+    }
+
+    /// Whether the tuner shows the target frequency next to the note.
+    var showFrequency: Bool = false {
+        didSet { defaults.set(showFrequency, forKey: "showFrequency") }
     }
 }

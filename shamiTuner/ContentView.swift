@@ -30,7 +30,7 @@ struct ContentView: View {
                 .foregroundStyle(Color.ink)
             Spacer(minLength: 12)
             StringSegmentedControl(titles: ShamisenString.japaneseNames,
-                                   subtitles: ShamisenString.romanizedNames,
+                                   subtitles: AppLocale.showRomaji ? ShamisenString.romanizedNames : [],
                                    selection: $selectedStringIndex)
                 .padding(.horizontal, 24)
             saoView
@@ -38,9 +38,9 @@ struct ContentView: View {
                 .padding(.horizontal, 16)
             HStack {
                 Spacer()
-                Text("Automatic Mode")
+                Text("Auto Mode")
                     .foregroundStyle(Color.ink)
-                Toggle("Automatic Mode", isOn: $prefsManager.automaticModeOn)
+                Toggle("Auto Mode", isOn: $prefsManager.automaticModeOn)
                     .labelsHidden()
                     .tint(.ink)
             }
@@ -50,7 +50,8 @@ struct ContentView: View {
             TunerView(noteName: noteName,
                       frequency: tuningNoteForString(string: selectedStringIndex).frequency,
                       meter: meter,
-                      status: tuner.status)
+                      status: tuner.status,
+                      showsReadout: true)
             Spacer(minLength: 24)
         }
         .readableColumn()
@@ -127,31 +128,44 @@ struct TunerView : View {
     var frequency: Double? = nil
     var meter: TuningMeter
     var status: Tuner.Status = .listening
+    /// True on the tuner tab, which shows the note and frequency on one line below the meter.
+    var showsReadout = false
+    @Bindable private var prefsManager = UserPreferencesManager.manager
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
         VStack(spacing: 4) {
-            if !noteName.isEmpty {
-                Text(noteName)
-                    .font(.system(size: 96, weight: .regular, design: .serif))
-                    .foregroundStyle(Color.ink)
-                    .contentTransition(.numericText())
-            }
-            if let frequency {
-                Text(String(format: "%.2f Hz", frequency))
-                    .font(.title3)
-                    .monospacedDigit()
-                    .foregroundStyle(Color.ink)
-            }
             hint
                 .font(.callout)
                 .foregroundStyle(Color.ink.opacity(0.75))
-                .frame(minHeight: 22)
+                .multilineTextAlignment(.center)
+                .frame(minHeight: 44)
             ArcMeter(percent: meter.percent, isInTune: meter.isInTune)
                 // The arc's radius grows with width, so cap the width to keep it inside its height.
                 .frame(maxWidth: 420)
                 .frame(height: 170)
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
+            if showsReadout { readout.padding(.top, 15) }
+        }
+    }
+
+    /// The target note and, if turned on in Settings, its frequency, on one line.
+    private var readout: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            if !noteName.isEmpty {
+                // Larger where there is room, as on iPad.
+                Text(noteName)
+                    .font(.system(size: sizeClass == .regular ? 115 : 96, weight: .regular, design: .serif))
+                    .foregroundStyle(Color.ink)
+                    .contentTransition(.numericText())
+            }
+            if let frequency, prefsManager.showFrequency {
+                Text(String(format: "(%.2f Hz)", frequency))
+                    .font(.title3)
+                    .monospacedDigit()
+                    .foregroundStyle(Color.ink)
+            }
         }
     }
 
@@ -164,8 +178,12 @@ struct TunerView : View {
             Text(message)
         case .idle, .listening:
             if meter.isFarOff, let cents = meter.cents, let heard = meter.heardNote {
-                Label("Hearing \(heard.nameWithOctave): tune \(cents < 0 ? "up" : "down")",
-                      systemImage: cents < 0 ? "arrow.up" : "arrow.down")
+                VStack(spacing: 2) {
+                    Label("Hearing \(heard.nameWithOctave)",
+                          systemImage: cents < 0 ? "arrow.up" : "arrow.down")
+                    Text(cents < 0 ? LocalizedStringKey("Tune up (tighten the itomaki)")
+                                   : LocalizedStringKey("Tune down (loosen the itomaki)"))
+                }
             } else {
                 Text(" ")
             }
@@ -279,7 +297,8 @@ struct ArcMeter: View {
         }
         .accessibilityElement()
         .accessibilityLabel("Tuning meter")
-        .accessibilityValue(isInTune ? "In tune" : percent < 0 ? "Flat" : "Sharp")
+        .accessibilityValue(isInTune ? LocalizedStringKey("In tune")
+                            : percent < 0 ? LocalizedStringKey("Flat") : LocalizedStringKey("Sharp"))
     }
 
     private var needleAngle: Double {

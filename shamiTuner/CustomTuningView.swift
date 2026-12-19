@@ -9,11 +9,11 @@ import SwiftUI
 /// Edits a draft; nothing is saved until OK.
 struct CustomTuningView: View {
     @State private var draft: CustomTuning
-    private let title: String
+    private let title: LocalizedStringKey
     private let onSave: (CustomTuning) -> Void
     @Environment(\.dismiss) private var dismiss
 
-    init(tuning: CustomTuning, title: String = "Custom Tuning",
+    init(tuning: CustomTuning, title: LocalizedStringKey = "Custom Tuning",
          onSave: @escaping (CustomTuning) -> Void) {
         _draft = State(initialValue: tuning)
         self.title = title
@@ -40,10 +40,10 @@ struct CustomTuningView: View {
                 }
                 Section {
                     VStack(spacing: 6) {
-                        Text(draft.matchingPreset?.japaneseName ?? "Custom")
+                        Text(draft.matchingPreset?.japaneseName ?? String(localized: "Custom"))
                             .font(.system(size: 34, weight: .regular, design: .serif))
                             .contentTransition(.opacity)
-                        if let preset = draft.matchingPreset {
+                        if let preset = draft.matchingPreset, AppLocale.showRomaji {
                             Text(preset.romanizedName)
                                 .font(.callout)
                         }

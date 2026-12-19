@@ -113,13 +113,13 @@ struct FingerPositionTutorial: View {
     private var caption: String {
         switch step {
         case 0:
-            return "For position \(labels[0]), the open string, pluck the ichi-no-ito (thickest string) and adjust the itomaki until it is in tune. Then tap Next to continue finding the other positions. This is the last time you will turn the itomaki! Once you are in tune, don't turn it again during this process."
+            return String(localized: "For position \(labels[0]), the open string, pluck the ichi-no-ito (thickest string) and adjust the itomaki until it is in tune. Then tap Next to continue finding the other positions. This is the last time you will turn the itomaki! Once you are in tune, don't turn it again during this process.")
         case 1:
-            return "Press the ichi-no-ito with your index finger and slide down the neck, plucking as you go, until the string is in tune again. Mark this as position \(labels[1]) and tap Next."
+            return String(localized: "Press the ichi-no-ito with your index finger and slide down the neck, plucking as you go, until the string is in tune again. Mark this as position \(labels[1]) and tap Next.")
         case 2, 3:
-            return "Keep sliding and plucking until the string is in tune again. Mark this as position \(labels[step]) and tap Next."
+            return String(localized: "Keep sliding and plucking until the string is in tune again. Mark this as position \(labels[step]) and tap Next.")
         default:
-            return "Continue down the neck, marking each position. Remember, don't turn the itomaki after position \(labels[0])!"
+            return String(localized: "Continue down the neck, marking each position. Remember, don't turn the itomaki after position \(labels[0])!")
         }
     }
 
